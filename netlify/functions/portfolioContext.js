@@ -18,8 +18,8 @@ const portfolioContext = {
     languages: ["TypeScript", "JavaScript", "Python", "Go", "SQL", "C", "C++", "Java"],
     frontend: ["React.js", "React Native (Expo)", "Next.js", "Vite", "Tailwind CSS", "Shadcn UI", "HTML5/CSS3", "Zustand"],
     backend: ["Node.js (Express)", "Golang (Gin)", "FastAPI", "Django REST Framework", "Drizzle ORM", "SQLAlchemy", "Prisma", "GORM"],
-    databases: ["PostgreSQL", "pgvector (Vector Database)"],
-    genAI: ["Retrieval-Augmented Generation (RAG)", "OpenAI API (gpt-4o-mini)", "Gemini API", "Vector Search & Embeddings", "Grounding Safety Gates", "Prompt Engineering", "Claude Code", "Antigravity"],
+    databases: ["PostgreSQL", "MySQL", "pgvector (Vector Database)"],
+    genAI: ["Retrieval-Augmented Generation (RAG)", "LLMs", "LangChain", "LangGraph", "OpenAI API (gpt-4o-mini)", "Gemini API", "Vector Search & Embeddings", "Grounding Safety Gates", "Prompt Engineering", "Claude Code", "Antigravity"],
     tools: ["Docker", "Docker Compose", "Git", "GitHub", "GitHub Actions", "Swagger", "Postman"],
     integrations: ["AWS S3", "Google Drive API", "Google OAuth 2.0", "Google Calendar API", "Google Meet API", "SendGrid", "Slack API", "Google Sheets API"]
   },
@@ -72,6 +72,13 @@ const portfolioContext = {
     }
   ],
   personalProjects: [
+    {
+      name: "Stashlog — AI-Powered Developer Work Logger",
+      category: "Personal / Open-Source Project",
+      stack: "React 19, TypeScript, Go (Gin), PostgreSQL, GORM, Gemini AI",
+      description: "Full-stack developer work logging platform that converts daily work entries into professional AI-generated standup summaries. Implemented daily and weekly summaries, scheduled email digests, reminders, streak tracking, calendar views, secure authentication, and automated application deployment using Docker and GitHub Actions.",
+      links: { github: "https://github.com/epavan162", type: "github" }
+    },
     {
       name: "Google OAuth Authentication System",
       category: "Personal / Open-Source Project",
@@ -154,7 +161,7 @@ const portfolioContext = {
   ],
   problemSolvingStats: {
     problemsSolved: "250+",
-    projectsBuilt: "9+",
+    projectsBuilt: "10+",
     certificationsCount: "5+"
   }
 };
