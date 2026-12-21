@@ -5,25 +5,22 @@ Personal portfolio of Pavan Kalyan Edagottu, Full Stack AI Engineer (SDE-1) at C
 Live: https://pavan-kalyan-edagottu.netlify.app
 
 ## What's on the site
-- **How I build**: one AI feature traced end to end, from the React chat UI through FastAPI, LangGraph agents and evals.
+- **What I do**: one animated window that keeps looping from idea to production: plan, design, APIs, interface, integrations, the AI layer, testing, release and monitoring.
 - **Work**: projects at CoffeeBeans Consulting, described by domain (client names are kept confidential).
 - **Personal projects**: Stashlog, Nestify, Google OAuth login system, The Atelier, and earlier work.
 - **Skills, education and credentials**.
-- **Pavan AI**: a chat assistant (Netlify Function + Gemini) that answers questions from `netlify/functions/portfolioContext.js`.
 - **Resume**: `assets/Pavan_Kalyan_Edagottu_Resume.pdf`.
 
 ## Stack
-Plain HTML, CSS and JavaScript (no build step). Libre Franklin from Google Fonts, Font Awesome icons. Light and dark mode follow the visitor's system setting.
+Plain HTML, CSS and JavaScript (no build step). GSAP and Lenis for scroll animations, Geist and Instrument Serif from Google Fonts, Font Awesome and Devicon icons. Hosted on Netlify.
 
 ## Run locally
 ```
-cp .env.example .env   # add GEMINI_API_KEY for the chat assistant
-node dev-server.js     # http://localhost:8080
+python3 -m http.server 8080   # http://localhost:8080
 ```
-Opening `index.html` directly also works; only the chat assistant needs the dev server.
 
 ## Keeping it in sync
-When the resume changes, update three places together: `index.html`, `netlify/functions/portfolioContext.js` and `assets/Pavan_Kalyan_Edagottu_Resume.pdf`.
+When the resume changes, update `index.html` and `assets/Pavan_Kalyan_Edagottu_Resume.pdf` together.
 
 ## Contact
 epavan162@gmail.com · +91 9490131185

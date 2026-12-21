@@ -12,7 +12,6 @@
   const hasGsap = !!(window.gsap && window.ScrollTrigger);
   const animate = hasGsap && !reduce;
 
-  const nav = $("#nav");
   const loader = $("#loader");
   const body = document.body;
 
@@ -45,14 +44,6 @@
     });
   }
 
-  $$("[data-open-ai]").forEach((b) =>
-    b.addEventListener("click", () => {
-      const launcher = document.getElementById("pavanAiLauncher");
-      if (launcher) launcher.click();
-      else location.href = "#contact";
-    })
-  );
-
   /* ---------- Smooth scroll (Lenis) ---------- */
   let lenis = null;
   if (!reduce && window.Lenis) {
@@ -60,7 +51,6 @@
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      prevent: (node) => !!(node.closest && node.closest(".pavan-ai-window, .menu")),
     });
     if (hasGsap) {
       lenis.on("scroll", ScrollTrigger.update);
@@ -73,27 +63,11 @@
   }
 
   const scrollToEl = (target) => {
-    if (lenis) lenis.scrollTo(target, { offset: target.id === "home" ? 0 : -10, duration: 1.4 });
-    else target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    const centre = target.hasAttribute("data-loop");
+    const gap = centre ? Math.max(10, (innerHeight - target.offsetHeight) / 2) : 10;
+    if (lenis) lenis.scrollTo(target, { offset: target.id === "home" ? 0 : -gap, duration: 1.4 });
+    else target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: centre ? "center" : "start" });
   };
-
-  /* ---------- Mobile menu ---------- */
-  const burger = $("#burger");
-  const menu = $("#menu");
-  let menuOpen = false;
-  const setMenu = (open) => {
-    menuOpen = open;
-    body.classList.toggle("menu-open", open);
-    burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    menu.setAttribute("aria-hidden", String(!open));
-    if (open) nav.classList.remove("hide");
-    if (lenis) open ? lenis.stop() : lenis.start();
-    else body.style.overflow = open ? "hidden" : "";
-  };
-  burger.addEventListener("click", () => setMenu(!menuOpen));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menuOpen) { setMenu(false); burger.focus(); } });
-  matchMedia("(min-width: 981px)").addEventListener("change", (e) => { if (e.matches && menuOpen) setMenu(false); });
 
   /* ---------- Anchor links ---------- */
   $$('a[href^="#"]:not(.skip)').forEach((a) => {
@@ -103,58 +77,20 @@
       const target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      if (menuOpen) setMenu(false);
       scrollToEl(target);
       history.replaceState(null, "", id === "#home" ? location.pathname : id);
     });
   });
 
-  /* ---------- Header state + progress ---------- */
+  /* ---------- Scroll progress ---------- */
   const bar = $("#progress");
-  let lastY = 0;
   const onScroll = (y) => {
-    nav.classList.toggle("scrolled", y > 24);
-    if (!menuOpen) nav.classList.toggle("hide", y > lastY + 2 && y > 500);
-    if (y < lastY - 2) nav.classList.remove("hide");
-    lastY = y;
     const max = document.documentElement.scrollHeight - innerHeight;
     if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
   };
   if (lenis) lenis.on("scroll", (l) => onScroll(l.scroll));
   else addEventListener("scroll", () => onScroll(scrollY), { passive: true });
   onScroll(scrollY);
-
-  /* ---------- Nav indicator + active section ---------- */
-  const pill = $(".nav-pill");
-  const indicator = $("#nav-indicator");
-  const navLinks = $$("[data-nav]");
-  let activeLink = null;
-  const moveIndicator = (link) => {
-    if (!indicator) return;
-    if (!link) { indicator.style.opacity = "0"; return; }
-    indicator.style.opacity = "1";
-    indicator.style.width = link.offsetWidth + "px";
-    indicator.style.transform = `translateX(${link.offsetLeft}px)`;
-  };
-  const sectionToLink = { about: "#about", experience: "#experience", projects: "#projects", skills: "#skills", education: "#skills", contact: "#contact" };
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        const href = sectionToLink[en.target.id];
-        activeLink = navLinks.find((l) => l.getAttribute("href") === href) || null;
-        navLinks.forEach((l) => l.classList.toggle("active", l === activeLink));
-        moveIndicator(activeLink);
-      });
-    },
-    { rootMargin: "-45% 0px -50% 0px" }
-  );
-  ["home", ...Object.keys(sectionToLink)].forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
-  if (pill) {
-    navLinks.forEach((l) => l.addEventListener("mouseenter", () => moveIndicator(l)));
-    pill.addEventListener("mouseleave", () => moveIndicator(activeLink));
-  }
-  addEventListener("resize", () => moveIndicator(activeLink));
 
   /* ---------- Pointer effects ---------- */
   if (fine) {
@@ -176,75 +112,78 @@
     }
   }
 
-  /* ---------- In-view triggers for CSS demos ---------- */
-  const viewIO = new IntersectionObserver(
-    (entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in-view"); viewIO.unobserve(en.target); } }),
-    { threshold: 0.35 }
-  );
-  $$(".b-evals, .b-rag").forEach((el) => viewIO.observe(el));
+  /* ---------- What I do: one window that keeps playing idea → production ---------- */
+  const loop = $("[data-loop]");
+  if (loop) {
+    const nodes = $$(".lp-node", loop);
+    const caps = $$(".lp-cap", loop);
+    const scenes = $$(".scene", loop);
+    const rail = $(".lp-rail", loop);
+    const timerEl = $(".lp-timer", loop);
+    const nEl = $("[data-lp-n]", loop);
+    const stream = $("[data-lp-stream]", loop);
+    const fullText = stream ? stream.textContent : "";
+    const AI = scenes.findIndex((s) => s.classList.contains("sc-ai"));
+    const timeFor = (i) => (i === AI ? 6000 : 4500);
+    let idx = 0, timer = 0, gen = 0, visible = false;
 
-  /* ---------- Streaming chat demo ---------- */
-  const typeEl = $("#chat-type");
-  const reply =
-    "Three things: set up your accounts, read the two core policies, and book a call with your onboarding buddy. Source: onboarding guide.";
-  if (typeEl) {
-    if (reduce) typeEl.textContent = reply;
-    else {
-      let gen = 0; // each run gets its own token; a newer run or leaving view stops older ones
-      const words = reply.split(" ");
-      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-      const run = async (my) => {
-        while (my === gen) {
-          typeEl.textContent = "";
-          await sleep(700);
-          for (let i = 0; i < words.length; i++) {
-            if (my !== gen) return;
-            typeEl.textContent += (i ? " " : "") + words[i];
-            await sleep(70 + Math.random() * 90);
-          }
-          await sleep(3200);
-        }
+    const typeOut = () => {
+      if (!stream) return;
+      const my = ++gen;
+      const words = fullText.split(" ");
+      let w = 0;
+      stream.textContent = "";
+      const tick = () => {
+        if (my !== gen) return;
+        w += 1;
+        stream.textContent = words.slice(0, w).join(" ");
+        if (w < words.length) setTimeout(tick, 60);
       };
-      let visible = false;
-      const chatIO = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting && !visible) { visible = true; run(++gen); }
-          else if (!en.isIntersecting && visible) { visible = false; gen++; }
-        });
-      }, { threshold: 0.3 });
-      chatIO.observe($(".b-chat"));
+      setTimeout(tick, 1200);
+    };
+
+    const show = (i) => {
+      idx = i;
+      loop.style.setProperty("--dur", timeFor(i) + "ms");
+      nodes.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("done", k < i); });
+      caps.forEach((s, k) => s.classList.toggle("on", k === i));
+      scenes.forEach((s, k) => s.classList.toggle("on", k === i));
+      if (rail) rail.style.setProperty("--p", (i / (nodes.length - 1)).toFixed(3));
+      if (nEl) nEl.textContent = String(i + 1).padStart(2, "0");
+      if (timerEl) { timerEl.classList.remove("run"); void timerEl.offsetWidth; timerEl.classList.add("run"); }
+      if (i === AI) typeOut(); else gen++;
+    };
+
+    const run = () => {
+      clearTimeout(timer);
+      if (!visible || document.hidden) return;
+      timer = setTimeout(() => { show((idx + 1) % scenes.length); run(); }, timeFor(idx));
+    };
+
+    if (reduce) {
+      show(0);
+    } else {
+      new IntersectionObserver(([e]) => {
+        const was = visible;
+        visible = e.isIntersecting;
+        if (visible && !was) { show(idx); run(); }
+        if (!visible) clearTimeout(timer);
+      }, { threshold: 0.25 }).observe(loop);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden && visible) { show(idx); run(); } else clearTimeout(timer); });
     }
   }
 
-  /* ---------- Skill tabs + radar highlight ---------- */
-  const tabsEl = $$(".sk-tab");
-  const selectCat = (cat, focus) => {
-    tabsEl.forEach((t) => {
-      const on = t.dataset.cat === cat;
-      t.classList.toggle("on", on);
-      t.setAttribute("aria-selected", String(on));
-      t.tabIndex = on ? 0 : -1;
-      if (on && focus) t.focus();
-    });
-    $$(".sk-panel").forEach((p) => p.classList.toggle("on", p.id === "panel-" + cat));
-    $$(".r-dot, .r-label").forEach((n) => n.classList.toggle("on", n.dataset.cat === cat));
-    const panel = document.getElementById("panel-" + cat);
-    if (panel && window.gsap && !reduce) {
-      gsap.from(panel.querySelectorAll(".sk-list li"), { y: 10, autoAlpha: 0, stagger: 0.035, duration: 0.45, ease: "power2.out", overwrite: true });
-      gsap.from(panel.querySelectorAll(".sk-meter i.on"), { scaleX: 0, stagger: 0.012, duration: 0.5, ease: "power3.out", delay: 0.1 });
-    }
+  /* ---------- Skills: anchor the integrations wire to the backend layer ---------- */
+  const stInt = $(".st-int"), stBe = $(".st-be");
+  const placeWire = () => {
+    if (!stInt || !stBe) return;
+    // offsetTop ignores the reveal transforms, so the wire lines up after animations finish
+    stInt.style.setProperty("--wy", `${Math.round(stBe.offsetTop + stBe.offsetHeight / 2 - stInt.offsetTop)}px`);
   };
-  tabsEl.forEach((t, i) => {
-    t.addEventListener("click", () => selectCat(t.dataset.cat));
-    t.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      e.preventDefault();
-      const next = tabsEl[(i + (e.key === "ArrowRight" ? 1 : -1) + tabsEl.length) % tabsEl.length];
-      selectCat(next.dataset.cat, true);
-    });
-  });
-  $$(".r-dot, .r-label").forEach((n) => n.addEventListener("click", () => selectCat(n.dataset.cat)));
-  if (tabsEl.length) $$(".r-dot, .r-label").forEach((n) => n.classList.toggle("on", n.dataset.cat === tabsEl[0].dataset.cat));
+  placeWire();
+  addEventListener("resize", placeWire);
+  addEventListener("load", placeWire);
+  if (window.ResizeObserver && stBe) new ResizeObserver(placeWire).observe(stBe);
 
   /* ---------- Without GSAP: finish here ---------- */
   const endLoader = () => loader && loader.classList.add("done");
@@ -263,7 +202,6 @@
   /* ---------- Hero intro (built paused, so initial states apply under the loader) ---------- */
   const intro = gsap.timeline({ paused: true, defaults: { ease, duration: 1.3 } });
   intro
-    .from(".nav-in", { y: -30, autoAlpha: 0, duration: 1 }, 0)
     .from(".hero-title .line > span", { yPercent: 115, stagger: 0.09 }, 0.05)
     .from(".hero-in", { y: 26, autoAlpha: 0, stagger: 0.08, duration: 1.1 }, 0.3)
     .fromTo("#portrait", { clipPath: "inset(100% 0% 0% 0% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 28px)", duration: 1.4, ease: "expo.inOut" }, 0.1)
@@ -434,14 +372,25 @@
     });
   });
 
-  /* ---------- Skills radar ---------- */
-  const area = $(".r-area");
-  if (area) {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: ".radar", start: "top 85%", once: true } });
-    tl.from(".r-grid", { scale: 0, transformOrigin: "170px 160px", stagger: 0.06, duration: 0.8, ease })
-      .from(area, { scale: 0, duration: 1.2, ease: "elastic.out(1, 0.7)" }, 0.3)
-      .from(".r-dot", { scale: 0, transformOrigin: "center", stagger: 0.06, duration: 0.5, ease: "back.out(2)" }, 0.8)
-      .from(".r-label", { autoAlpha: 0, stagger: 0.05, duration: 0.5 }, 0.6);
+  /* ---------- Skills: layered architecture ---------- */
+  const stack = $("[data-stack]");
+  if (stack) {
+    const layers = $$(".st-layer", stack);
+    layers.forEach((layer) => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: layer, start: "top 92%", once: true } });
+      tl.from(layer, { y: 44, autoAlpha: 0, scale: 0.97, duration: 0.9, ease })
+        .from($(".st-ico", layer), { scale: 0.4, rotate: -30, autoAlpha: 0, duration: 0.7, ease: "back.out(2)" }, 0.15)
+        .from($$(".tk", layer), { y: 12, autoAlpha: 0, duration: 0.5, ease: "power2.out", stagger: 0.035 }, 0.25)
+        .from($$(".tk .lvl i", layer), { scaleY: 0, transformOrigin: "bottom", duration: 0.4, ease: "power2.out", stagger: 0.006 }, 0.45);
+      // light up the layer the visitor is reading
+      ScrollTrigger.create({ trigger: layer, start: "top 62%", end: "bottom 38%", toggleClass: "lit" });
+    });
+    $$(".st-wire", stack).forEach((wire) => {
+      gsap.from(wire, { scaleY: 0, duration: 0.9, ease, scrollTrigger: { trigger: wire, start: "top 90%", once: true } });
+    });
+    $$(".st-proto", stack).forEach((label) => {
+      gsap.from(label, { x: -10, autoAlpha: 0, duration: 0.7, ease, scrollTrigger: { trigger: label, start: "top 90%", once: true } });
+    });
   }
 
   /* ---------- Education: score rings + journey ---------- */
