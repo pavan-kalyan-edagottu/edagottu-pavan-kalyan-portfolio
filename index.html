@@ -2,1446 +2,759 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Prevent theme flash: apply saved theme before first paint -->
-    <script>
-      document.documentElement.setAttribute(
-        "data-theme",
-        localStorage.getItem("theme") || "light",
-      );
-    </script>
-    <title>Pavan Kalyan | Software Engineer & Full Stack GenAI Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Pavan Kalyan Edagottu — Full Stack AI Engineer</title>
     <meta
       name="description"
-      content="Pavan Kalyan Edagottu — Software Engineer with 1.6+ years of experience building scalable web, mobile, and GenAI applications across HRTech, EVTech, RAG Policy Systems, and Enterprise domains. React, React Native, Node.js, Go, FastAPI, PostgreSQL, pgvector."
+      content="Pavan Kalyan Edagottu, Full Stack AI Engineer (SDE-1) at CoffeeBeans Consulting. 1.8+ years building React, FastAPI and Node.js products with LangGraph agents, RAG and LLM features in production."
     />
     <meta
       name="keywords"
-      content="Pavan Kalyan, Edagottu Pavan Kalyan, Software Engineer, Full Stack Developer, GenAI Developer, RAG, LLM, pgvector, React, React Native, Node.js, FastAPI, Golang, PostgreSQL, Bengaluru"
+      content="Pavan Kalyan Edagottu, Full Stack AI Engineer, SDE-1, Full Stack Developer, Backend Developer, GenAI, LangGraph, LangChain, RAG, pgvector, React, TypeScript, FastAPI, Node.js, PostgreSQL, Scalable Web Applications"
     />
-    <meta name="author" content="Edagottu Pavan Kalyan" />
+    <meta name="author" content="Pavan Kalyan Edagottu" />
     <meta name="robots" content="index, follow" />
-    <link
-      rel="canonical"
-      href="https://edagottu-pavan-kalyan-portfolio.netlify.app/"
-    />
-    <link
-      rel="shortcut icon"
-      href="assets/favicon_io/favicon.ico"
-      type="image/x-icon"
-    />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://pavan-kalyan-edagottu.netlify.app/" />
+    <link rel="icon" href="assets/favicon_io/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="assets/favicon_io/apple-touch-icon.png" />
+    <link rel="manifest" href="assets/favicon_io/site.webmanifest" />
+
     <meta property="og:type" content="website" />
-    <meta
-      property="og:title"
-      content="Pavan Kalyan | Software Engineer & Full Stack GenAI Developer"
-    />
-    <meta
-      property="og:description"
-      content="Software Engineer with 1.6+ years of experience building scalable web, mobile, and GenAI applications. React, React Native, Node.js, FastAPI, Go, pgvector."
-    />
-    <meta
-      property="og:url"
-      content="https://edagottu-pavan-kalyan-portfolio.netlify.app/"
-    />
-    <meta
-      property="og:image"
-      content="https://edagottu-pavan-kalyan-portfolio.netlify.app/assets/profile-pic.png"
-    />
+    <meta property="og:title" content="Pavan Kalyan Edagottu — Full Stack AI Engineer" />
+    <meta property="og:description" content="Full Stack AI Engineer building scalable full-stack and AI applications. React, FastAPI, Node.js, LangGraph agents, RAG and LLM features in production." />
+    <meta property="og:url" content="https://pavan-kalyan-edagottu.netlify.app/" />
+    <meta property="og:image" content="https://pavan-kalyan-edagottu.netlify.app/assets/pavan-portrait.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Pavan Kalyan | Software Engineer & Full Stack GenAI Developer"
-    />
-    <meta
-      name="twitter:description"
-      content="Software Engineer with 1.6+ years of experience building scalable web, mobile, and GenAI applications. React, React Native, Node.js, FastAPI, Go, pgvector."
-    />
-    <meta
-      name="twitter:image"
-      content="https://edagottu-pavan-kalyan-portfolio.netlify.app/assets/profile-pic.png"
-    />
+    <meta name="twitter:title" content="Pavan Kalyan Edagottu — Full Stack AI Engineer" />
+    <meta name="twitter:description" content="Full Stack AI Engineer building scalable full-stack and AI applications. React, FastAPI, Node.js, LangGraph agents, RAG and LLM features in production." />
+    <meta name="twitter:image" content="https://pavan-kalyan-edagottu.netlify.app/assets/pavan-portrait.jpg" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
-      crossorigin="anonymous"
-    />
-    <link rel="stylesheet" href="styles.css?v=2.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
+    <link rel="stylesheet" href="styles.css?v=6.3" />
+
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
-        "name": "Pavan Kalyan",
-        "alternateName": "Edagottu Pavan Kalyan",
-        "jobTitle": "Software Engineer",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Coffeebeans Consulting"
-        },
-        "url": "https://edagottu-pavan-kalyan-portfolio.netlify.app/",
-        "sameAs": [
-          "https://github.com/epavan162",
-          "https://www.linkedin.com/in/pavan-kalyan-edagottu-281681236/"
-        ]
+        "name": "Pavan Kalyan Edagottu",
+        "jobTitle": "Full Stack AI Engineer (SDE-1)",
+        "worksFor": { "@type": "Organization", "name": "CoffeeBeans Consulting" },
+        "address": { "@type": "PostalAddress", "addressCountry": "IN" },
+        "url": "https://pavan-kalyan-edagottu.netlify.app/",
+        "image": "https://pavan-kalyan-edagottu.netlify.app/assets/pavan-portrait.jpg",
+        "sameAs": ["https://github.com/pavan-kalyan-edagottu", "https://www.linkedin.com/in/pavan-kalyan-edagottu/"]
       }
     </script>
   </head>
   <body>
-    <!-- Drifting Aurora Background Blobs -->
-    <div class="aurora-container">
-      <div class="aurora aurora-1"></div>
-      <div class="aurora aurora-2"></div>
-      <div class="aurora aurora-3"></div>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- Intro loader -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader-row">
+        <span class="loader-name">Pavan Kalyan Edagottu</span>
+        <span class="loader-count"><span id="loader-num">0</span>%</span>
+      </div>
+      <div class="loader-bar"><span id="loader-bar"></span></div>
     </div>
 
-    <div class="mouse-glow" id="mouseGlow"></div>
-    <div class="noise-overlay"></div>
-    <div class="grid-bg"></div>
+    <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 
-    <!-- NAV -->
-    <nav id="navbar">
-      <div class="nav-container">
-        <div class="logo">
-          <span class="logo-bracket">[</span
-          ><span class="logo-text">pavan.dev</span
-          ><span class="logo-bracket">]</span>
-        </div>
-        <ul class="nav-links" id="navLinks">
-          <li>
-            <a href="#home" class="active">Home</a>
-          </li>
-          <li>
-            <a href="#about">About</a>
-          </li>
-          <li>
-            <a href="#experience">Experience</a>
-          </li>
-          <li>
-            <a href="#projects">Projects</a>
-          </li>
-          <li>
-            <a href="#achievements">Achievements</a>
-          </li>
-          <li>
-            <a href="#contact">Contact</a>
-          </li>
-        </ul>
-        <div class="nav-right">
-          <button
-            class="theme-toggle"
-            id="themeToggle"
-            aria-label="Toggle theme"
-          >
-            <span class="theme-toggle__track">
-              <span class="theme-toggle__thumb">
-                <i class="fas fa-sun"></i>
-                <i class="fas fa-moon"></i>
-              </span>
-            </span>
+    <!-- Header -->
+    <header class="nav" id="nav">
+      <div class="nav-in">
+        <a class="logo" href="#home" aria-label="Pavan Kalyan Edagottu, back to top">
+          <span class="logo-mark" aria-hidden="true">P</span>
+          <span class="logo-text">Pavan Kalyan</span>
+        </a>
+
+        <nav class="nav-pill" aria-label="Main">
+          <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+          <a href="#about" data-nav>About</a>
+          <a href="#experience" data-nav>Experience</a>
+          <a href="#projects" data-nav>Projects</a>
+          <a href="#skills" data-nav>Skills</a>
+          <a href="#contact" data-nav>Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="btn btn-accent btn-sm magnetic" href="assets/Pavan_Kalyan_Edagottu_Resume.pdf" download>
+            <span>Resume</span>
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14" /></svg>
+          </a>
+          <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+            <span></span><span></span>
           </button>
-          <div
-            class="menu-toggle"
-            id="menuToggle"
-            aria-label="Toggle menu"
-            role="button"
-          >
-            <span></span><span></span><span></span>
-          </div>
         </div>
       </div>
-    </nav>
+    </header>
 
-    <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="hero-bg-text">DEVELOPER</div>
-      <div class="hero-container">
-        <!-- Profile Picture (Top on Mobile) -->
-        <div class="profile-frame">
-          <div class="profile-outer-ring"></div>
-          <div class="profile-inner-ring"></div>
-          <div class="profile-img-wrap">
-            <img
-              src="assets/profile1.png"
-              alt="Pavan Kalyan"
-              class="profile-img"
-            />
+    <!-- Mobile menu -->
+    <div class="menu" id="menu" aria-hidden="true">
+      <nav class="menu-links" aria-label="Mobile">
+        <a href="#about" style="--i: 0">About</a>
+        <a href="#experience" style="--i: 1">Experience</a>
+        <a href="#projects" style="--i: 2">Projects</a>
+        <a href="#skills" style="--i: 3">Skills</a>
+        <a href="#contact" style="--i: 4">Contact</a>
+      </nav>
+      <div class="menu-foot" style="--i: 5">
+        <a href="mailto:epavan162@gmail.com">epavan162@gmail.com</a>
+        <a href="assets/Pavan_Kalyan_Edagottu_Resume.pdf" download>Download resume</a>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-bg" aria-hidden="true">
+          <div class="dots"></div>
+          <div class="dots dots-lit" id="dots-lit"></div>
+          <div class="hero-glow"></div>
+        </div>
+
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="status hero-in">
+              <span class="pulse" aria-hidden="true"></span>
+              Full Stack AI Engineer · Open to new roles
+            </p>
+
+            <h1 class="hero-title" id="hero-title">
+              <span class="line"><span>Scalable full-stack</span></span>
+              <span class="line"><span>&amp; <em>AI applications</em>,</span></span>
+              <span class="line"><span>built to ship.</span></span>
+            </h1>
+
+            <p class="hero-lede hero-in">
+              I'm <strong>Pavan Kalyan Edagottu</strong>, SDE-1 at CoffeeBeans Consulting. For 1.8+ years I've built
+              products end to end: React and React Native front ends, FastAPI, Node.js and Go services, and AI
+              features like LLM agents, RAG and evals that hold up in production.
+            </p>
+
+            <div class="hero-cta hero-in">
+              <a class="btn btn-accent magnetic" href="assets/Pavan_Kalyan_Edagottu_Resume.pdf" download>
+                <span>Download resume</span>
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14" /></svg>
+              </a>
+              <button class="btn btn-ghost magnetic" type="button" data-open-ai>
+                <span class="spark" aria-hidden="true"></span>
+                <span>Ask my AI assistant</span>
+              </button>
+            </div>
+
+            <ul class="hero-social hero-in" aria-label="Profiles">
+              <li><a href="https://github.com/pavan-kalyan-edagottu" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/pavan-kalyan-edagottu/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a></li>
+              <li><a href="mailto:epavan162@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a></li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <div class="portrait-wrap" id="portrait-wrap">
+              <div class="portrait" id="portrait">
+                <img src="assets/pavan-portrait.jpg" width="900" height="900" alt="Portrait of Pavan Kalyan Edagottu" fetchpriority="high" />
+              </div>
+              <div class="badge" aria-hidden="true">
+                <svg class="badge-ring" viewBox="0 0 120 120">
+                  <defs><path id="badge-circle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" /></defs>
+                  <text><textPath href="#badge-circle" textLength="282">FULL STACK AI ENGINEER • OPEN TO WORK •</textPath></text>
+                </svg>
+                <span class="badge-core"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg></span>
+              </div>
+            </div>
+            <div class="id-card">
+              <div class="id-text">
+                <b>Pavan Kalyan Edagottu</b>
+                <span>SDE-1 · CoffeeBeans Consulting</span>
+              </div>
+              <span class="avail"><span class="pulse" aria-hidden="true"></span>Available</span>
+            </div>
           </div>
         </div>
 
-        <!-- Hero Content (Middle on Mobile) -->
-        <div class="hero-content">
-          <div class="hero-status">
-            <span class="status-dot"></span>
-            <span>Available for opportunities</span>
+        <div class="container">
+          <dl class="stats">
+            <div class="stat">
+              <dt>Years of experience</dt>
+              <dd><span data-count="1.8" data-decimals="1">1.8</span>+</dd>
+            </div>
+            <div class="stat">
+              <dt>Client &amp; internal projects</dt>
+              <dd><span data-count="7">7</span></dd>
+            </div>
+            <div class="stat">
+              <dt>LangGraph agents extended</dt>
+              <dd><span data-count="5">5</span>+</dd>
+            </div>
+            <div class="stat">
+              <dt>Coding problems solved</dt>
+              <dd><span data-count="250">250</span>+</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============ MARQUEE ============ -->
+      <div class="marquee" aria-label="Technologies I work with">
+        <div class="marquee-track">
+          <ul><li><i class="devicon-react-original colored" aria-hidden="true"></i>React</li><li><i class="devicon-typescript-plain colored" aria-hidden="true"></i>TypeScript</li><li><i class="devicon-nextjs-plain" aria-hidden="true"></i>Next.js</li><li><i class="devicon-fastapi-plain colored" aria-hidden="true"></i>FastAPI</li><li><i class="devicon-nodejs-plain colored" aria-hidden="true"></i>Node.js</li><li><i class="devicon-go-original-wordmark colored" aria-hidden="true"></i>Go</li><li><i class="devicon-python-plain colored" aria-hidden="true"></i>Python</li><li><i class="fas fa-diagram-project acc" aria-hidden="true"></i>LangGraph</li><li><i class="fas fa-link acc" aria-hidden="true"></i>LangChain</li><li><i class="fas fa-magnifying-glass-chart acc" aria-hidden="true"></i>RAG</li><li><i class="devicon-postgresql-plain colored" aria-hidden="true"></i>PostgreSQL</li><li><i class="devicon-docker-plain colored" aria-hidden="true"></i>Docker</li><li><i class="devicon-tailwindcss-original colored" aria-hidden="true"></i>Tailwind</li><li><i class="devicon-amazonwebservices-plain-wordmark colored" aria-hidden="true"></i>AWS</li></ul>
+          <ul aria-hidden="true"><li><i class="devicon-react-original colored" aria-hidden="true"></i>React</li><li><i class="devicon-typescript-plain colored" aria-hidden="true"></i>TypeScript</li><li><i class="devicon-nextjs-plain" aria-hidden="true"></i>Next.js</li><li><i class="devicon-fastapi-plain colored" aria-hidden="true"></i>FastAPI</li><li><i class="devicon-nodejs-plain colored" aria-hidden="true"></i>Node.js</li><li><i class="devicon-go-original-wordmark colored" aria-hidden="true"></i>Go</li><li><i class="devicon-python-plain colored" aria-hidden="true"></i>Python</li><li><i class="fas fa-diagram-project acc" aria-hidden="true"></i>LangGraph</li><li><i class="fas fa-link acc" aria-hidden="true"></i>LangChain</li><li><i class="fas fa-magnifying-glass-chart acc" aria-hidden="true"></i>RAG</li><li><i class="devicon-postgresql-plain colored" aria-hidden="true"></i>PostgreSQL</li><li><i class="devicon-docker-plain colored" aria-hidden="true"></i>Docker</li><li><i class="devicon-tailwindcss-original colored" aria-hidden="true"></i>Tailwind</li><li><i class="devicon-amazonwebservices-plain-wordmark colored" aria-hidden="true"></i>AWS</li></ul>
+        </div>
+      </div>
+
+      <!-- ============ ABOUT / BENTO ============ -->
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="container">
+          <header class="sec-head">
+            <p class="eyebrow" data-reveal>What I do</p>
+            <h2 class="sec-title" id="about-title" data-split>Scalable full-stack apps, with <em>AI</em> built in.</h2>
+            <p class="sec-sub" data-reveal>
+              I design and build every layer (interface, APIs, AI and data) so features ship end to end and keep
+              working in production.
+            </p>
+          </header>
+
+          <div class="bento" data-reveal-group>
+            <!-- Architecture -->
+            <article class="card spot b-arch">
+              <div class="card-top">
+                <span class="card-tag">Full-stack architecture</span>
+                <h3>Every layer, end to end</h3>
+                <p>
+                  Typed front ends, fast APIs, an AI layer with agents, retrieval and guardrails, and a clean data
+                  model underneath, designed to grow with the product.
+                </p>
+              </div>
+              <div class="arch" aria-hidden="true">
+                <div class="layer" style="--n: 0"><span class="l-ico"><i class="fas fa-display"></i></span><b>Frontend</b><small>React · Next.js · React Native</small></div>
+                <div class="wire"><i></i><i></i></div>
+                <div class="layer" style="--n: 1"><span class="l-ico"><i class="fas fa-server"></i></span><b>APIs</b><small>FastAPI · Node.js · Go</small></div>
+                <div class="wire"><i></i><i></i></div>
+                <div class="layer ai" style="--n: 2"><span class="l-ico"><i class="fas fa-wand-magic-sparkles"></i></span><b>AI layer</b><small>Agents · RAG · Evals</small></div>
+                <div class="wire"><i></i><i></i></div>
+                <div class="layer" style="--n: 3"><span class="l-ico"><i class="fas fa-database"></i></span><b>Data</b><small>PostgreSQL · pgvector</small></div>
+              </div>
+              <div class="arch-foot">
+                <span><i class="fas fa-plug"></i> Integrations</span><span><i class="fas fa-shield-halved"></i> Auth &amp; security</span><span><i class="fab fa-docker"></i> Docker · CI/CD</span>
+              </div>
+            </article>
+
+            <!-- Streaming chat -->
+            <article class="card spot b-chat">
+              <div class="card-top">
+                <span class="card-tag">Streaming UX</span>
+                <h3>Chat that answers as it goes</h3>
+              </div>
+              <div class="chat-demo" aria-hidden="true">
+                <div class="bubble me">What should I finish in my first week?</div>
+                <div class="bubble ai"><span id="chat-type"></span><span class="caret"></span></div>
+                <div class="chat-foot mono">FastAPI · SSE → React</div>
+              </div>
+            </article>
+
+            <!-- Evals -->
+            <article class="card spot b-evals">
+              <div class="card-top">
+                <span class="card-tag">Evals &amp; guardrails</span>
+                <h3>Nothing goes live on vibes</h3>
+              </div>
+              <ul class="checks">
+                <li style="--d: 0">Cites its sources</li>
+                <li style="--d: 1">No unsourced answers</li>
+                <li style="--d: 2">No cross-user data leaks</li>
+                <li style="--d: 3">PII masked on fallback</li>
+              </ul>
+              <p class="card-note"><strong>100%</strong> pass required on critical checks</p>
+            </article>
+
+            <!-- RAG -->
+            <article class="card spot b-rag">
+              <div class="card-top">
+                <span class="card-tag">Grounded RAG</span>
+                <h3>Answers only what it can cite</h3>
+              </div>
+              <div class="meter" aria-hidden="true">
+                <div class="meter-row"><span>Leave policy, §3</span><span class="bar"><i style="--w: 82%"></i></span></div>
+                <div class="meter-row"><span>Travel policy, §1</span><span class="bar"><i style="--w: 58%"></i></span></div>
+                <div class="meter-row dim"><span>Unrelated chunk</span><span class="bar"><i style="--w: 21%"></i></span></div>
+                <span class="threshold"><span>threshold</span></span>
+              </div>
+              <p class="card-note">pgvector search, HR synonyms, two-stage thresholds</p>
+            </article>
+
+            <!-- Integrations -->
+            <article class="card spot b-int">
+              <div class="card-top">
+                <span class="card-tag">Integrations</span>
+                <h3>The plumbing that makes it useful</h3>
+              </div>
+              <ul class="pills">
+                <li><i class="fab fa-google"></i> Calendar &amp; Meet</li>
+                <li><i class="fas fa-paper-plane"></i> SendGrid</li>
+                <li><i class="fab fa-slack"></i> Slack</li>
+                <li><i class="fas fa-users"></i> Zoho People</li>
+                <li><i class="fas fa-lock"></i> Vault</li>
+                <li><i class="fab fa-aws"></i> S3</li>
+                <li><i class="fab fa-google-drive"></i> Drive &amp; Sheets</li>
+              </ul>
+            </article>
           </div>
-          <div class="hero-greeting">Hello, World! 👋</div>
-          <h1 class="hero-title">
-            I'm <span class="name-highlight">Pavan Kalyan</span><br />
-          </h1>
-          <div class="hero-roles">
-            <span class="role-prefix">~ </span>
-            <div class="roles-wrapper">
-              <span class="role active">Software Engineer</span>
-              <span class="role">Full Stack &amp; GenAI Developer</span>
-              <span class="role">React &amp; React Native Developer</span>
-              <span class="role">Backend &amp; LLM Systems Developer</span>
+        </div>
+      </section>
+
+      <!-- ============ EXPERIENCE ============ -->
+      <section class="section" id="experience" aria-labelledby="exp-title">
+        <div class="container exp-grid">
+          <aside class="exp-side">
+            <p class="eyebrow" data-reveal>Experience</p>
+            <h2 class="sec-title" id="exp-title" data-split>Where I've <em>shipped</em></h2>
+            <div class="company" data-reveal>
+              <div class="company-top"><span class="company-logo" aria-hidden="true"><i class="fas fa-mug-hot"></i></span><div><p class="company-name">CoffeeBeans Consulting</p>
+              <p class="company-loc">Software consulting · India</p></div></div>
+              <ol class="roles">
+                <li><span class="role">SDE-1</span><span class="when">May 2025 – Present</span></li>
+                <li><span class="role">SDE (Intern)</span><span class="when">Feb 2025 – May 2025</span></li>
+              </ol>
+              <p class="company-note">Client and internal product names are kept confidential.</p>
+            </div>
+          </aside>
+
+          <div class="timeline">
+            <div class="tl-line" aria-hidden="true"><span id="tl-fill"></span></div>
+
+            <article class="job" data-reveal>
+              <span class="job-dot" aria-hidden="true"></span>
+              <div class="job-head">
+                <span class="job-ico" aria-hidden="true"><i class="fas fa-graduation-cap"></i></span>
+                <div class="job-title">
+                <p class="job-tag">Pharma client · AI agents <span class="live">Current</span></p>
+                <h3>Enterprise learning &amp; performance platform</h3>
+                </div>
+              </div>
+              <ul class="chips"><li>React</li><li>TypeScript</li><li>FastAPI</li><li>LangGraph</li><li>LangChain</li><li>PostgreSQL</li></ul>
+              <ul class="job-points">
+                <li>Orchestrated a sequential pipeline of four LangGraph agents (needs, learning pathways, skills passport, career pathing) that runs automatically with a live progress bar, replacing manual triggers.</li>
+                <li>Extended LangGraph StateGraph agents for the learning and performance modules by adding nodes, conditional edges and FastAPI request/response schemas, kept aligned with the backend API contract.</li>
+                <li>Added an OpenAI fallback for the agents through a custom LangChain chat model that masks PII in outgoing data.</li>
+                <li>Wrote code-based evals and guardrails (source citations, no unsourced answers, no cross-learner data), with a 100% pass required on critical checks to go live.</li>
+                <li>Built the AI Learning Buddy chat across a FastAPI SSE endpoint and a React chat UI.</li>
+                <li>Rebuilt the Manager and Talent &amp; Learning views with an Approve / Not now flow for AI-regenerated learning plans.</li>
+                <li>Mocked SuccessFactors, Cornerstone and LinkedIn Learning APIs in Node.js so development continued without client access.</li>
+              </ul>
+            </article>
+
+            <article class="job" data-reveal>
+              <span class="job-dot" aria-hidden="true"></span>
+              <div class="job-head">
+                <span class="job-ico" aria-hidden="true"><i class="fas fa-user-plus"></i></span>
+                <div class="job-title">
+                <p class="job-tag">Internal · RAG</p>
+                <h3>Employee onboarding platform &amp; AI policy assistant</h3>
+                </div>
+              </div>
+              <ul class="chips"><li>React</li><li>Express</li><li>Drizzle ORM</li><li>PostgreSQL</li><li>pgvector</li><li>AWS S3</li></ul>
+              <ul class="job-points">
+                <li>Engineered a RAG policy assistant: paragraph-aware chunking, PDF table-to-key-value extraction, pgvector search, HR synonym expansion and two-stage similarity thresholds, so it cites source PDFs and declines unsupported questions.</li>
+                <li>Designed an env-driven LLM provider switch (Gemini locally, OpenAI in production) and a TTL cache for repeat questions.</li>
+                <li>Shipped an AI Quiz Generator that turns PDFs, slides and video/audio (Whisper transcription) into schema-validated, auto-scored quizzes.</li>
+                <li>Built onboarding screens, forms and REST APIs for progress tracking and document storage on S3 and Google Drive.</li>
+              </ul>
+            </article>
+
+            <article class="job" data-reveal>
+              <span class="job-dot" aria-hidden="true"></span>
+              <div class="job-head">
+                <span class="job-ico" aria-hidden="true"><i class="fas fa-user-tie"></i></span>
+                <div class="job-title">
+                <p class="job-tag">Internal · Hiring</p>
+                <h3>Applicant tracking system</h3>
+                </div>
+              </div>
+              <ul class="chips"><li>React</li><li>FastAPI</li><li>PostgreSQL</li><li>Alembic</li><li>Google Calendar/Meet</li><li>SendGrid</li><li>Vault</li></ul>
+              <ul class="job-points">
+                <li>Owned interview scheduling end to end: schedule, reschedule and cancel with auto-created Calendar events, Meet links and attendee sync, used daily by the recruiting team (5–7 people).</li>
+                <li>Integrated the ATS with the company's Rewards app (panelist points; Rewards failures never block interview or feedback flows), Zoho People employee sync and Slack feedback reminders.</li>
+                <li>Implemented 7 SendGrid email flows and in-app alerts for scheduling, feedback, mentions and candidate updates.</li>
+                <li>Secured sensitive documents with HashiCorp Vault Transit envelope encryption (AES-256-GCM).</li>
+              </ul>
+            </article>
+
+            <article class="job" data-reveal>
+              <span class="job-dot" aria-hidden="true"></span>
+              <div class="job-head">
+                <span class="job-ico" aria-hidden="true"><i class="fas fa-charging-station"></i></span>
+                <div class="job-title">
+                <p class="job-tag">Client · Mobile</p>
+                <h3>EV fleet &amp; charging platform</h3>
+                </div>
+              </div>
+              <ul class="chips"><li>React Native (Expo Router)</li><li>Next.js</li><li>NestJS</li><li>Prisma</li><li>PostgreSQL</li></ul>
+              <ul class="job-points">
+                <li>Developed the Driver and B2C flows of the mobile app: battery dashboards, AI station-recommendation screens, slot booking, live charging sessions, credits and vehicle-to-grid.</li>
+                <li>Built the Next.js station-owner dashboard for charger status, revenue, energy use and dynamic pricing.</li>
+                <li>Automated Android APK builds and distribution on every push through CI/CD; resolved Prisma relation bugs in the NestJS API.</li>
+              </ul>
+            </article>
+
+            <article class="job job-compact" data-reveal>
+              <span class="job-dot" aria-hidden="true"></span>
+              <div class="job-head">
+                <span class="job-ico" aria-hidden="true"><i class="fas fa-utensils"></i></span>
+                <div class="job-title">
+                <p class="job-tag">Internal · Slack</p>
+                <h3>Slack lunch bot</h3>
+                </div>
+              </div>
+              <ul class="chips"><li>Node.js</li><li>Slack API</li><li>Google Sheets API</li></ul>
+              <ul class="job-points">
+                <li>Reworked the bot's message lifecycle: buttons now expire at the cutoff or when a newer reminder arrives, duplicate cron jobs are gone, and Google Sheets sync is fixed.</li>
+                <li>Worked directly with the Operations team to find and fix live production issues.</li>
+              </ul>
+            </article>
+
+            <article class="job job-compact" data-reveal>
+              <span class="job-dot" aria-hidden="true"></span>
+              <div class="job-head">
+                <span class="job-ico" aria-hidden="true"><i class="fas fa-truck"></i></span>
+                <div class="job-title">
+                <p class="job-tag">Client · Low-code</p>
+                <h3>Truck predictive-maintenance platform</h3>
+                </div>
+              </div>
+              <ul class="chips"><li>OutSystems</li><li>JavaScript</li><li>CSS</li><li>REST APIs</li><li>FastAPI</li></ul>
+              <ul class="job-points">
+                <li>Learned OutSystems on the job and delivered UI screens for maintenance, work orders, contracts and invoices, with custom JavaScript and CSS where the platform fell short.</li>
+                <li>Integrated REST APIs, fixed FastAPI backend issues and wrote the project documentation.</li>
+              </ul>
+            </article>
+
+            <article class="job job-compact" data-reveal>
+              <span class="job-dot" aria-hidden="true"></span>
+              <div class="job-head">
+                <span class="job-ico" aria-hidden="true"><i class="fas fa-people-group"></i></span>
+                <div class="job-title">
+                <p class="job-tag">Internship · Feb – May 2025</p>
+                <h3>Staffing &amp; resource-management platform</h3>
+                </div>
+              </div>
+              <ul class="chips"><li>React</li><li>Vite</li><li>Zustand</li><li>Nx</li><li>Django</li><li>PostgreSQL</li><li>Vitest</li></ul>
+              <ul class="job-points">
+                <li>Created role-based React screens for Super Admin, Admin, Viewer and Requester users.</li>
+                <li>Fixed Django/PostgreSQL backend bugs and wrote Vitest component tests in a SonarQube-checked codebase.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROJECTS ============ -->
+      <section class="section" id="projects" aria-labelledby="proj-title">
+        <div class="container">
+          <header class="sec-head sec-head-row">
+            <div>
+              <p class="eyebrow" data-reveal>Personal projects</p>
+              <h2 class="sec-title" id="proj-title" data-split>Built on my own time, <em>end to end.</em></h2>
+            </div>
+            <a class="link-arrow" href="https://github.com/pavan-kalyan-edagottu" target="_blank" rel="noopener noreferrer" data-reveal>
+              All repositories on GitHub
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg>
+            </a>
+          </header>
+
+          <div class="plist">
+            <!-- Stashlog -->
+            <article class="pcard">
+              <div class="pcard-copy">
+                <p class="pcard-kind">AI developer work logger</p>
+                <h3>Stashlog</h3>
+                <p>
+                  Turns daily work logs into Gemini-generated standup and weekly summaries on a cron schedule, with
+                  exponential-backoff retries and a raw-log fallback, plus streaks, reminders and email digests.
+                </p>
+                <ul class="chips"><li>React 19</li><li>Go (Gin)</li><li>PostgreSQL</li><li>GORM</li><li>Gemini</li><li>Docker</li><li>GitHub Actions</li></ul>
+                <a class="btn btn-line" href="https://github.com/pavan-kalyan-edagottu/stashlog" target="_blank" rel="noopener noreferrer">
+                  <i class="fab fa-github" aria-hidden="true"></i> View code
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg>
+                </a>
+              </div>
+              <div class="pcard-visual v-stash" aria-hidden="true">
+                <div class="win">
+                  <div class="win-bar"><i></i><i></i><i></i><span>stashlog · today</span></div>
+                  <div class="win-body mono">
+                    <p><b>›</b> wired SSE endpoint for chat</p>
+                    <p><b>›</b> fixed calendar sync on reschedule</p>
+                    <p><b>›</b> reviewed agent eval failures</p>
+                    <div class="summary">
+                      <span class="sum-label">✦ Standup summary</span>
+                      <span class="sk w90"></span><span class="sk w70"></span><span class="sk w80"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Nestify -->
+            <article class="pcard">
+              <div class="pcard-copy">
+                <p class="pcard-kind">Multi-tenant apartment management SaaS</p>
+                <h3>Nestify</h3>
+                <p>
+                  Admin, Resident, Security and Treasurer roles; billing, complaints, visitors, notices, facility
+                  booking and polls. Every society's data is isolated by society ID.
+                </p>
+                <ul class="chips"><li>React</li><li>TypeScript</li><li>FastAPI</li><li>SQLAlchemy</li><li>Alembic</li><li>PostgreSQL</li><li>Docker</li></ul>
+                <a class="btn btn-line" href="https://github.com/pavan-kalyan-edagottu/NESTIFY" target="_blank" rel="noopener noreferrer">
+                  <i class="fab fa-github" aria-hidden="true"></i> View code
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg>
+                </a>
+              </div>
+              <div class="pcard-visual v-nest" aria-hidden="true">
+                <div class="win">
+                  <div class="win-bar"><i></i><i></i><i></i><span>nestify · dashboard</span></div>
+                  <div class="dash">
+                    <div class="dash-side"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+                    <div class="dash-main">
+                      <div class="tenant"><span>Society</span><b>Green Meadows</b></div>
+                      <div class="tiles">
+                        <div><span>Billing</span><b class="sk w60"></b></div>
+                        <div><span>Visitors</span><b class="sk w40"></b></div>
+                        <div><span>Complaints</span><b class="sk w50"></b></div>
+                        <div><span>Polls</span><b class="sk w30"></b></div>
+                      </div>
+                      <div class="rows"><span class="sk w90"></span><span class="sk w80"></span><span class="sk w70"></span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- OAuth -->
+            <article class="pcard">
+              <div class="pcard-copy">
+                <p class="pcard-kind">Authentication service</p>
+                <h3>Google OAuth login system</h3>
+                <p>
+                  Google sign-in with JWTs in HTTP-only cookies, public and private profile URLs, login stats, account
+                  deletion and automatic migrations, served behind Nginx.
+                </p>
+                <ul class="chips"><li>React</li><li>TypeScript</li><li>Go (Gin)</li><li>PostgreSQL</li><li>Docker Compose</li><li>Nginx</li></ul>
+                <a class="btn btn-line" href="https://github.com/pavan-kalyan-edagottu/Google-OAuth-Login-System" target="_blank" rel="noopener noreferrer">
+                  <i class="fab fa-github" aria-hidden="true"></i> View code
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg>
+                </a>
+              </div>
+              <div class="pcard-visual v-auth" aria-hidden="true">
+                <div class="auth">
+                  <span class="auth-logo"><i class="fas fa-shield-halved"></i></span>
+                  <b>Sign in</b>
+                  <span class="auth-btn"><i class="fab fa-google"></i> Continue with Google</span>
+                  <span class="auth-flow mono">OAuth 2.0 → JWT → HTTP-only cookie</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Atelier -->
+            <article class="pcard">
+              <div class="pcard-copy">
+                <p class="pcard-kind">Mobile learning app</p>
+                <h3>The Atelier</h3>
+                <p>
+                  Course browsing, search, bookmarks and enrolment with offline caching, SecureStore and AsyncStorage
+                  persistence, LegendList virtualisation and reminder notifications.
+                </p>
+                <ul class="chips"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Jest</li><li>GitHub Actions</li></ul>
+                <a class="btn btn-line" href="https://github.com/pavan-kalyan-edagottu/edtech-lms-app" target="_blank" rel="noopener noreferrer">
+                  <i class="fab fa-github" aria-hidden="true"></i> View code
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg>
+                </a>
+              </div>
+              <div class="pcard-visual v-app" aria-hidden="true">
+                <div class="phone">
+                  <span class="notch"></span>
+                  <span class="ph-search"><i class="fas fa-magnifying-glass"></i> Search courses</span>
+                  <div class="ph-card a"><span class="sk w70"></span><span class="sk w40"></span></div>
+                  <div class="ph-card b"><span class="sk w80"></span><span class="sk w50"></span></div>
+                  <div class="ph-card c"><span class="sk w60"></span><span class="sk w30"></span></div>
+                  <span class="ph-tabs"><i class="fas fa-house"></i><i class="fas fa-bookmark"></i><i class="fas fa-user"></i></span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="earlier" data-reveal>
+            <h3 class="earlier-title">Earlier projects</h3>
+            <ul class="earlier-list">
+              <li><a href="https://github.com/pavan-kalyan-edagottu/Amazon-Web-Scraping" target="_blank" rel="noopener noreferrer"><span class="e-name">Amazon web scraper</span><span class="e-desc">Python, BeautifulSoup</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg></a></li>
+              <li><a href="https://github.com/pavan-kalyan-edagottu/Image-Search-App" target="_blank" rel="noopener noreferrer"><span class="e-name">Image search app</span><span class="e-desc">JavaScript, Unsplash API</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg></a></li>
+              <li><a href="https://github.com/pavan-kalyan-edagottu/User-Data-Retrieval-from-social-media-platform" target="_blank" rel="noopener noreferrer"><span class="e-name">Social media data retrieval</span><span class="e-desc">Python, Instaloader</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg></a></li>
+              <li><a href="https://github.com/pavan-kalyan-edagottu/Job-Application" target="_blank" rel="noopener noreferrer"><span class="e-name">Job application portal</span><span class="e-desc">HTML, CSS</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg></a></li>
+              <li><a href="https://github.com/pavan-kalyan-edagottu/Content-Management-Tool" target="_blank" rel="noopener noreferrer"><span class="e-name">Content management tool</span><span class="e-desc">HTML, CSS, JavaScript</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg></a></li>
+              <li><a href="https://github.com/pavan-kalyan-edagottu/Octanet-Services-Pvt-Ltd---Web-Development-Internship/tree/main/ToDo" target="_blank" rel="noopener noreferrer"><span class="e-name">Todo app</span><span class="e-desc">HTML, CSS, JavaScript</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SKILLS ============ -->
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <div class="container">
+          <header class="sec-head">
+            <p class="eyebrow" data-reveal>Toolkit</p>
+            <h2 class="sec-title" id="skills-title" data-split>The stack I <em>reach for</em></h2>
+            <p class="sec-sub" data-reveal>A self-assessed view of where I work every day and where I have hands-on or early experience.</p>
+          </header>
+
+          <div class="sk-grid">
+            <div class="sk-radar card" data-reveal>
+              <span class="card-tag">Skill profile</span>
+              <svg class="radar" viewBox="0 0 340 320" role="img" aria-label="Skill profile across GenAI, Frontend, Backend, Database, Integrations and DevOps">
+                <g class="r-grid-g"><polygon class="r-grid" points="170.0,137.6 189.4,148.8 189.4,171.2 170.0,182.4 150.6,171.2 150.6,148.8" /><polygon class="r-grid" points="170.0,115.2 208.8,137.6 208.8,182.4 170.0,204.8 131.2,182.4 131.2,137.6" /><polygon class="r-grid" points="170.0,92.8 228.2,126.4 228.2,193.6 170.0,227.2 111.8,193.6 111.8,126.4" /><polygon class="r-grid" points="170.0,70.4 247.6,115.2 247.6,204.8 170.0,249.6 92.4,204.8 92.4,115.2" /><polygon class="r-grid" points="170.0,48.0 267.0,104.0 267.0,216.0 170.0,272.0 73.0,216.0 73.0,104.0" /><line class="r-axis" x1="170" y1="160" x2="170.0" y2="48.0" /><line class="r-axis" x1="170" y1="160" x2="267.0" y2="104.0" /><line class="r-axis" x1="170" y1="160" x2="267.0" y2="216.0" /><line class="r-axis" x1="170" y1="160" x2="170.0" y2="272.0" /><line class="r-axis" x1="170" y1="160" x2="73.0" y2="216.0" /><line class="r-axis" x1="170" y1="160" x2="73.0" y2="104.0" /></g>
+                <polygon class="r-area" points="170.0,72.9 254.9,111.0 245.2,203.4 170.0,240.0 84.6,209.3 103.5,121.6" />
+                <circle class="r-dot" data-cat="genai" cx="170.0" cy="72.9" r="4.5" /><circle class="r-dot" data-cat="frontend" cx="254.9" cy="111.0" r="4.5" /><circle class="r-dot" data-cat="backend" cx="245.2" cy="203.4" r="4.5" /><circle class="r-dot" data-cat="data" cx="170.0" cy="240.0" r="4.5" /><circle class="r-dot" data-cat="integrations" cx="84.6" cy="209.3" r="4.5" /><circle class="r-dot" data-cat="devops" cx="103.5" cy="121.6" r="4.5" />
+                <text class="r-label" data-cat="genai" x="170.0" y="26.0" text-anchor="middle">GenAI</text><text class="r-label" data-cat="frontend" x="289.5" y="95.0" text-anchor="start">Frontend</text><text class="r-label" data-cat="backend" x="289.5" y="233.0" text-anchor="start">Backend</text><text class="r-label" data-cat="data" x="170.0" y="302.0" text-anchor="middle">Database</text><text class="r-label" data-cat="integrations" x="50.5" y="233.0" text-anchor="end">Integrations</text><text class="r-label" data-cat="devops" x="50.5" y="95.0" text-anchor="end">DevOps</text>
+              </svg>
+              <ul class="sk-legend">
+                <li><span class="lg lv5"></span>Daily driver</li>
+                <li><span class="lg lv4"></span>Production</li>
+                <li><span class="lg lv3"></span>Hands-on</li>
+                <li><span class="lg lv2"></span>Exposure</li>
+              </ul>
+            </div>
+
+            <div class="sk-main card" data-reveal>
+              <div class="sk-tabs" role="tablist" aria-label="Skill categories"><button class="sk-tab on" role="tab" id="tab-genai" aria-controls="panel-genai" aria-selected="true" data-cat="genai" tabindex="0"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>GenAI</button><button class="sk-tab" role="tab" id="tab-frontend" aria-controls="panel-frontend" aria-selected="false" data-cat="frontend" tabindex="-1"><i class="fas fa-layer-group" aria-hidden="true"></i>Frontend</button><button class="sk-tab" role="tab" id="tab-backend" aria-controls="panel-backend" aria-selected="false" data-cat="backend" tabindex="-1"><i class="fas fa-server" aria-hidden="true"></i>Backend</button><button class="sk-tab" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" data-cat="data" tabindex="-1"><i class="fas fa-database" aria-hidden="true"></i>Database</button><button class="sk-tab" role="tab" id="tab-integrations" aria-controls="panel-integrations" aria-selected="false" data-cat="integrations" tabindex="-1"><i class="fas fa-plug" aria-hidden="true"></i>Integrations</button><button class="sk-tab" role="tab" id="tab-devops" aria-controls="panel-devops" aria-selected="false" data-cat="devops" tabindex="-1"><i class="fas fa-gears" aria-hidden="true"></i>DevOps</button></div>
+              <div class="sk-panels"><div class="sk-panel on" role="tabpanel" id="panel-genai" aria-labelledby="tab-genai"><h3 class="sk-panel-title">GenAI</h3><ul class="sk-list"><li><span class="sk-name">LangGraph</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">LangChain</span><span class="sk-meter" role="img" aria-label="Hands-on"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="sk-lv lv3">Hands-on</span></li><li><span class="sk-name">RAG pipelines</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">pgvector &amp; embeddings</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">OpenAI API (Structured Outputs, Whisper)</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">Gemini API</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">LLM evals &amp; guardrails</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">Provider switching &amp; fallback</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">SSE streaming</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li></ul></div><div class="sk-panel" role="tabpanel" id="panel-frontend" aria-labelledby="tab-frontend"><h3 class="sk-panel-title">Frontend</h3><ul class="sk-list"><li><span class="sk-name">React</span><span class="sk-meter" role="img" aria-label="Daily driver"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sk-lv lv5">Daily driver</span></li><li><span class="sk-name">JavaScript</span><span class="sk-meter" role="img" aria-label="Daily driver"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sk-lv lv5">Daily driver</span></li><li><span class="sk-name">TypeScript</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">Tailwind CSS</span><span class="sk-meter" role="img" aria-label="Daily driver"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sk-lv lv5">Daily driver</span></li><li><span class="sk-name">Next.js</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">React Native (Expo)</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">Zustand</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">shadcn/ui</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li></ul></div><div class="sk-panel" role="tabpanel" id="panel-backend" aria-labelledby="tab-backend"><h3 class="sk-panel-title">Backend</h3><ul class="sk-list"><li><span class="sk-name">FastAPI</span><span class="sk-meter" role="img" aria-label="Daily driver"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sk-lv lv5">Daily driver</span></li><li><span class="sk-name">REST API design</span><span class="sk-meter" role="img" aria-label="Daily driver"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sk-lv lv5">Daily driver</span></li><li><span class="sk-name">Python</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">Node.js</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">Express</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">NestJS</span><span class="sk-meter" role="img" aria-label="Hands-on"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="sk-lv lv3">Hands-on</span></li><li><span class="sk-name">Django</span><span class="sk-meter" role="img" aria-label="Hands-on"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="sk-lv lv3">Hands-on</span></li><li><span class="sk-name">Go (Gin)</span><span class="sk-meter" role="img" aria-label="Hands-on"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="sk-lv lv3">Hands-on</span></li></ul></div><div class="sk-panel" role="tabpanel" id="panel-data" aria-labelledby="tab-data"><h3 class="sk-panel-title">Database</h3><ul class="sk-list"><li><span class="sk-name">PostgreSQL</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">SQL</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">SQLAlchemy</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">Alembic migrations</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">Drizzle ORM</span><span class="sk-meter" role="img" aria-label="Hands-on"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="sk-lv lv3">Hands-on</span></li><li><span class="sk-name">Prisma</span><span class="sk-meter" role="img" aria-label="Hands-on"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="sk-lv lv3">Hands-on</span></li><li><span class="sk-name">GORM</span><span class="sk-meter" role="img" aria-label="Hands-on"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="sk-lv lv3">Hands-on</span></li></ul></div><div class="sk-panel" role="tabpanel" id="panel-integrations" aria-labelledby="tab-integrations"><h3 class="sk-panel-title">Integrations</h3><ul class="sk-list"><li><span class="sk-name">Google Calendar, Meet, Drive &amp; Sheets</span><span class="sk-meter" role="img" aria-label="Daily driver"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sk-lv lv5">Daily driver</span></li><li><span class="sk-name">SendGrid</span><span class="sk-meter" role="img" aria-label="Daily driver"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sk-lv lv5">Daily driver</span></li><li><span class="sk-name">Slack API</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">Zoho People API</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">AWS S3</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li></ul></div><div class="sk-panel" role="tabpanel" id="panel-devops" aria-labelledby="tab-devops"><h3 class="sk-panel-title">DevOps</h3><ul class="sk-list"><li><span class="sk-name">Git</span><span class="sk-meter" role="img" aria-label="Daily driver"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sk-lv lv5">Daily driver</span></li><li><span class="sk-name">Docker</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">GitHub Actions</span><span class="sk-meter" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sk-lv lv4">Production</span></li><li><span class="sk-name">CI/CD</span><span class="sk-meter" role="img" aria-label="Hands-on"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="sk-lv lv3">Hands-on</span></li><li><span class="sk-name">Vitest &amp; Jest</span><span class="sk-meter" role="img" aria-label="Hands-on"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="sk-lv lv3">Hands-on</span></li><li><span class="sk-name">HashiCorp Vault</span><span class="sk-meter" role="img" aria-label="Hands-on"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="sk-lv lv3">Hands-on</span></li><li><span class="sk-name">Kubernetes, Helm, ArgoCD</span><span class="sk-meter" role="img" aria-label="Exposure"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="sk-lv lv2">Exposure</span></li></ul></div></div>
             </div>
           </div>
-          <p class="hero-description">
-            Software Engineer with 1.6+ years of experience building scalable
-            web, mobile, and GenAI applications across HRTech, EVTech, AI Policy
-            Chatbots, and Enterprise Resource Management. Passionate about RAG
-            pipelines, LLMs, scalable software architecture, and delivering
-            high-quality user experiences.
+
+          <div class="sk-ai" data-reveal>
+            <span class="sk-ai-label"><i class="fas fa-robot" aria-hidden="true"></i> AI-assisted development</span>
+            <ul class="chips"><li>Claude Code</li><li>Cursor</li><li>Codex</li><li>GitHub Copilot</li><li>Antigravity</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EDUCATION & CREDENTIALS ============ -->
+      <section class="section" id="education" aria-labelledby="edu-title">
+        <div class="container">
+          <header class="sec-head">
+            <p class="eyebrow" data-reveal>Background</p>
+            <h2 class="sec-title" id="edu-title" data-split>Education &amp; <em>credentials</em></h2>
+          </header>
+
+          <ol class="journey" data-reveal aria-label="Career journey">
+            <li><span class="j-year">2018</span><b>Diploma, CS</b><small>Polytechnic, Tirupati</small></li>
+            <li><span class="j-year">2021</span><b>B.Tech, CSE</b><small>Sree Vidyanikethan</small></li>
+            <li><span class="j-year">2024</span><b>TCS NQT qualified</b><small>Selected for Ninja</small></li>
+            <li><span class="j-year">Feb 2025</span><b>SDE (Intern)</b><small>CoffeeBeans</small></li>
+            <li class="now"><span class="j-year">May 2025</span><b>SDE-1</b><small>CoffeeBeans · now</small></li>
+          </ol>
+
+          <div class="edu-grid">
+            <div class="edu card spot" data-reveal>
+              <span class="card-tag">Education</span>
+              <ul class="edu-list">
+                <li>
+                  <div class="ring-wrap"><svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle class="ring-bg" cx="36" cy="36" r="30" /><circle class="ring-fg" cx="36" cy="36" r="30" stroke-dasharray="188.50" stroke-dashoffset="33.42" data-c="188.50" /></svg><span class="ring-val">82.27%</span></div>
+                  <div>
+                    <b>B.Tech, Computer Science &amp; Engineering</b>
+                    <span>Sree Vidyanikethan Engineering College, Tirupati</span>
+                    <small class="mono">2021 – 2024</small>
+                  </div>
+                </li>
+                <li>
+                  <div class="ring-wrap"><svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle class="ring-bg" cx="36" cy="36" r="30" /><circle class="ring-fg" cx="36" cy="36" r="30" stroke-dasharray="188.50" stroke-dashoffset="43.62" data-c="188.50" /></svg><span class="ring-val">76.86%</span></div>
+                  <div>
+                    <b>Diploma, Computer Science</b>
+                    <span>Sri Venkateswara Government Polytechnic, Tirupati</span>
+                    <small class="mono">2018 – 2021</small>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="recog" data-reveal-group>
+              <div class="rc card spot">
+                <span class="rc-ico" aria-hidden="true"><i class="fas fa-medal"></i></span>
+                <div><b>TCS NQT qualified · 2024</b><span>Cleared the TCS National Qualifier Test and was selected for the Ninja role at TCS.</span></div>
+              </div>
+              <div class="rc card spot">
+                <span class="rc-ico" aria-hidden="true"><i class="fas fa-award"></i></span>
+                <div><b>Letter of Merit, Cisco</b><span>Signed by Cisco's CEO for scoring over 76% in the CCNA final exam at Cisco Networking Academy.</span></div>
+              </div>
+              <div class="rc card spot">
+                <span class="rc-ico" aria-hidden="true"><i class="fas fa-code"></i></span>
+                <div><b>250+ coding problems solved</b><span>Across HackerRank, LeetCode and CodeChef.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="certs-head" data-reveal>
+            <h3>Certifications</h3>
+            <span class="mono">6 completed</span>
+          </div>
+          <ul class="certs" data-reveal-group><li><a class="ct spot" href="https://verify.skilljar.com/c/rj9h3sja9pzs" target="_blank" rel="noopener noreferrer"><span class="ct-ico" aria-hidden="true"><i class="fas fa-robot"></i></span><span class="ct-body"><b>Claude 101</b><small>Anthropic · May 2026</small></span><span class="ct-verify">Verify <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg></span></a></li><li><a class="ct spot" href="https://verify.skilljar.com/c/bindhfgp3d8q" target="_blank" rel="noopener noreferrer"><span class="ct-ico" aria-hidden="true"><i class="fas fa-terminal"></i></span><span class="ct-body"><b>Claude Code 101</b><small>Anthropic · May 2026</small></span><span class="ct-verify">Verify <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg></span></a></li><li><a class="ct spot" href="https://verify.skilljar.com/c/4uugb5czh8bi" target="_blank" rel="noopener noreferrer"><span class="ct-ico" aria-hidden="true"><i class="fas fa-code"></i></span><span class="ct-body"><b>Claude Code in Action</b><small>Anthropic · May 2026</small></span><span class="ct-verify">Verify <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg></span></a></li><li><div class="ct spot"><span class="ct-ico" aria-hidden="true"><i class="fab fa-html5"></i></span><span class="ct-body"><b>HTML, CSS, JavaScript</b><small>Udemy · Jul 2024</small></span></div></li><li><div class="ct spot"><span class="ct-ico" aria-hidden="true"><i class="fab fa-python"></i></span><span class="ct-body"><b>Python for Beginners</b><small>Udemy · Nov 2022</small></span></div></li><li><div class="ct spot"><span class="ct-ico" aria-hidden="true"><i class="fas fa-chart-line"></i></span><span class="ct-body"><b>Python 101 for Data Science</b><small>Cognitive Class · Oct 2022</small></span></div></li></ul>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact-glow" aria-hidden="true"></div>
+        <div class="container">
+          <p class="eyebrow" data-reveal>Contact</p>
+          <h2 class="contact-title" id="contact-title" data-split>Hiring for a Full Stack, Backend or <em>GenAI</em> role?</h2>
+          <p class="contact-sub" data-reveal>
+            Open to Full Stack, Backend and GenAI roles. Email or WhatsApp is the quickest way to reach me, and I
+            usually reply within a day.
           </p>
-          <div class="hero-cta">
-            <a href="#contact" class="btn-primary-hero">
-              <span>Let's Talk</span>
-              <div class="btn-arrow"><i class="fas fa-arrow-right"></i></div>
+
+          <div class="contact-main" data-reveal>
+            <a class="mail magnetic" href="mailto:epavan162@gmail.com">
+              <span>epavan162@gmail.com</span>
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg>
             </a>
-            <a
-              href="assets/Pavan_Kalyan_Edagottu_2026.pdf"
-              class="btn-outline-hero"
-              download
-            >
-              <i class="fas fa-arrow-down"></i> Resume
-            </a>
+            <button class="copy" type="button" id="copy-email" data-email="epavan162@gmail.com">
+              <i class="far fa-copy" aria-hidden="true"></i> <span>Copy email</span>
+            </button>
           </div>
-          <div class="hero-socials">
-            <a
-              href="https://github.com/epavan162"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-icon"
-              ><i class="fab fa-github"></i
-            ></a>
-            <a
-              href="https://www.linkedin.com/in/pavan-kalyan-edagottu-281681236/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-icon"
-              ><i class="fab fa-linkedin-in"></i
-            ></a>
-            <a href="mailto:epavan162@gmail.com" class="social-icon"
-              ><i class="fas fa-envelope"></i
-            ></a>
-          </div>
-          <div class="hero-stats">
-            <div class="stat-item">
-              <span class="stat-num">250+</span>
-              <span class="stat-label">Problems Solved</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-              <span class="stat-num">10+</span>
-              <span class="stat-label">Projects Built</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-              <span class="stat-num">5+</span>
-              <span class="stat-label">Certifications</span>
-            </div>
-          </div>
+
+          <ul class="contact-links" data-reveal-group>
+            <li><a href="tel:+919490131185"><i class="fas fa-phone" aria-hidden="true"></i><span>Phone</span><b>+91 94901 31185</b></a></li>
+            <li><a href="https://wa.me/919490131185?text=Hi%20Pavan%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity." target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span><b>Send a message</b></a></li>
+            <li><a href="https://www.linkedin.com/in/pavan-kalyan-edagottu/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span><b>Connect</b></a></li>
+            <li><a href="https://github.com/pavan-kalyan-edagottu" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span><b>@pavan-kalyan-edagottu</b></a></li>
+          </ul>
         </div>
+      </section>
+    </main>
 
-        <!-- AI Credentials Showcase (Bottom on Mobile) -->
-        <div class="ai-showcase">
-          <div class="ai-showcase-header">
-            <div class="ai-header-left">
-              <span class="ai-pulse-dot"></span>
-              <span class="ai-header-title">AI-Assisted Engineering</span>
-            </div>
-            <span class="ai-header-badge"
-              ><i class="fas fa-robot"></i> Anthropic Certified</span
-            >
-          </div>
-          <div class="ai-showcase-body">
-            <p class="ai-showcase-desc">
-              Using AI-assisted development workflows to accelerate delivery,
-              debug complex systems, review code, and navigate large codebases
-              while maintaining full ownership of technical decisions.
-            </p>
-            <div class="ai-certs-container">
-              <a
-                href="https://verify.skilljar.com/c/rj9h3sja9pzs"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ai-cert-card"
-              >
-                <div class="ai-cert-icon">
-                  <i class="fas fa-certificate"></i>
-                </div>
-                <div class="ai-cert-details">
-                  <div class="ai-cert-title">Claude 101</div>
-                  <div class="ai-cert-provider">
-                    Anthropic · Verify <i class="fas fa-external-link-alt"></i>
-                  </div>
-                </div>
-              </a>
-              <a
-                href="https://verify.skilljar.com/c/bindhfgp3d8q"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ai-cert-card"
-              >
-                <div class="ai-cert-icon"><i class="fas fa-terminal"></i></div>
-                <div class="ai-cert-details">
-                  <div class="ai-cert-title">Claude Code 101</div>
-                  <div class="ai-cert-provider">
-                    Anthropic · Verify <i class="fas fa-external-link-alt"></i>
-                  </div>
-                </div>
-              </a>
-              <a
-                href="https://verify.skilljar.com/c/4uugb5czh8bi"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ai-cert-card"
-              >
-                <div class="ai-cert-icon"><i class="fas fa-bolt"></i></div>
-                <div class="ai-cert-details">
-                  <div class="ai-cert-title">Claude Code in Action</div>
-                  <div class="ai-cert-provider">
-                    Anthropic · Verify <i class="fas fa-external-link-alt"></i>
-                  </div>
-                </div>
-              </a>
-            </div>
-            <div class="ai-tools-footer">
-              <div class="ai-tools-title">Stack</div>
-              <div class="ai-tools-tags">
-                <span>Claude Code</span>
-                <span>Antigravity</span>
-                <span>Codex</span>
-                <span>Cursor</span>
-                <span>GitHub Copilot</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="scroll-indicator">
-        <div class="scroll-line"></div>
-        <span>SCROLL</span>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about" class="section-pad">
-      <div class="section-container">
-        <div class="section-label">
-          <span class="label-num">02</span><span class="label-line"></span
-          ><span class="label-text">ABOUT ME</span>
-        </div>
-        <div class="about-layout">
-          <div class="about-intro">
-            <h2 class="section-heading">
-              Who I Am<span class="heading-dot">.</span>
-            </h2>
-            <p class="about-para">
-              I'm a <strong>Software Engineer (SDE-I)</strong> at Coffeebeans
-              Consulting in Bengaluru, with 1.6+ years of experience building
-              scalable web, mobile, and GenAI-powered applications across
-              <strong
-                >HRTech, EVTech, RAG Policy Systems, Enterprise Onboarding, and
-                Predictive Maintenance</strong
-              >
-              domains.
-            </p>
-            <p class="about-para">
-              I work across the full stack using
-              <strong
-                >React, React Native, Node.js, Express, Golang, FastAPI, and
-                PostgreSQL</strong
-              >. I build production systems featuring
-              <strong
-                >Retrieval-Augmented Generation (RAG), LLM APIs (OpenAI /
-                Gemini), pgvector, AWS S3, Google Drive, Google Calendar/Meet,
-                SendGrid, and OAuth integrations</strong
-              >.
-            </p>
-            <p class="about-para">
-              I've solved <strong>250+ coding problems</strong> across platforms
-              and hold certifications in AI-assisted development, Python,
-              JavaScript, and web development. I'm passionate about building
-              scalable software, solving complex engineering problems, and
-              delivering high-quality user experiences.
-            </p>
-            <p class="about-para">
-              I have a solid foundation in core programming languages like
-              <strong>C, C++, Java, Python, and Go</strong>, which helps me
-              quickly understand new technologies and adapt to different
-              development environments.
-            </p>
-            <div class="about-badges">
-              <div class="about-badge">
-                <i class="fas fa-map-marker-alt"></i> Bengaluru, India
-              </div>
-              <div class="about-badge">
-                <i class="fas fa-briefcase"></i> Coffeebeans Consulting
-              </div>
-              <div class="about-badge">
-                <i class="fas fa-graduation-cap"></i> B.Tech CSE
-              </div>
-              <div class="about-badge">
-                <i class="fas fa-code-branch"></i> 1.6+ Years Experience
-              </div>
-            </div>
-          </div>
-
-          <!-- SKILLS — clean categorized, no tabs -->
-          <div class="skills-panel">
-            <div class="skills-panel-header">
-              <i class="fas fa-code"></i> What I Work With
-            </div>
-            <div class="skills-body">
-              <div class="skill-group">
-                <div class="sg-label">
-                  <span class="sg-dot" style="--c: var(--c-purple)"></span
-                  >Languages
-                </div>
-                <div class="sg-chips">
-                  <span class="hi">TypeScript</span
-                  ><span class="hi">JavaScript</span
-                  ><span class="hi">Python</span> <span class="hi">Go</span
-                  ><span>SQL</span><span>C</span><span>C++</span
-                  ><span>Java</span>
-                </div>
-              </div>
-
-              <div class="skill-group">
-                <div class="sg-label">
-                  <span class="sg-dot" style="--c: var(--accent)"></span>GenAI
-                  &amp; LLMs
-                </div>
-                <div class="sg-chips">
-                  <span class="hi">RAG Architecture</span
-                  ><span class="hi">OpenAI API</span
-                  ><span class="hi">Gemini API</span>
-                  <span class="hi">Vector Search (pgvector)</span
-                  ><span>Safety Gates</span
-                  ><span>LangChain</span
-                  ><span>LangGraph</span>
-                </div>
-              </div>
-
-              <div class="skill-group">
-                <div class="sg-label">
-                  <span class="sg-dot" style="--c: var(--accent2)"></span
-                  >Frontend
-                </div>
-                <div class="sg-chips">
-                  <span class="hi">React.js</span
-                  ><span class="hi">React Native</span><span>Expo</span>
-                  <span class="hi">Vite</span><span class="hi">Next.js</span
-                  ><span>HTML / CSS</span> <span>Tailwind CSS</span
-                  ><span>Shadcn UI</span><span>Zustand</span>
-                </div>
-              </div>
-
-              <div class="skill-group">
-                <div class="sg-label">
-                  <span class="sg-dot" style="--c: var(--accent3)"></span
-                  >Backend &amp; ORMs
-                </div>
-                <div class="sg-chips">
-                  <span class="hi">Node.js</span
-                  ><span class="hi">Express.js</span>
-                  <span class="hi">FastAPI</span><span>Django REST</span>
-                  <span>Golang (Gin)</span><span class="hi">Drizzle ORM</span>
-                  <span>SQLAlchemy</span><span>Prisma</span><span>GORM</span>
-                </div>
-              </div>
-
-              <div class="skill-group">
-                <div class="sg-label">
-                  <span class="sg-dot" style="--c: var(--c-amber)"></span
-                  >Databases
-                </div>
-                <div class="sg-chips">
-                  <span class="hi">PostgreSQL</span
-                  ><span class="hi">pgvector</span
-                  ><span>MySQL</span>
-                </div>
-              </div>
-
-              <div class="skill-group">
-                <div class="sg-label">
-                  <span class="sg-dot" style="--c: var(--c-emerald)"></span
-                  >Tools &amp; AI Asssisted Dev
-                </div>
-                <div class="sg-chips">
-                  <span class="hi">Claude Code</span
-                  ><span class="hi">Antigravity</span> <span>Cursor</span
-                  ><span>Docker</span><span>Docker Compose</span>
-                  <span>Git</span><span>GitHub</span><span>GitHub Actions</span>
-                </div>
-              </div>
-
-              <div class="skill-group">
-                <div class="sg-label">
-                  <span class="sg-dot" style="--c: var(--c-indigo)"></span
-                  >Integrations &amp; Storage
-                </div>
-                <div class="sg-chips">
-                  <span class="hi">AWS S3</span
-                  ><span class="hi">Google Drive API</span>
-                  <span>Google OAuth</span><span>Google Calendar API</span>
-                  <span>Google Meet API</span><span>SendGrid</span>
-                  <span>Slack API</span><span>Google Sheets API</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section-pad">
-      <div class="section-container">
-        <div class="section-label">
-          <span class="label-num">03</span><span class="label-line"></span
-          ><span class="label-text">EXPERIENCE &amp; EDUCATION</span>
-        </div>
-        <h2 class="section-heading">
-          Career Journey<span class="heading-dot">.</span>
-        </h2>
-
-        <div class="exp-layout">
-          <div class="exp-timeline">
-            <div class="exp-card reveal">
-              <div class="exp-card-top">
-                <div class="exp-company-info">
-                  <div class="exp-company-logo">
-                    <i class="fas fa-coffee"></i>
-                  </div>
-                  <div>
-                    <div class="exp-role">
-                      Software Development Engineer (SDE-I)
-                    </div>
-                    <div class="exp-company">Coffeebeans Consulting</div>
-                  </div>
-                </div>
-                <div class="exp-meta">
-                  <div class="exp-date">
-                    <i class="far fa-calendar-alt"></i> May 2025 – Present
-                  </div>
-                  <div class="exp-location">
-                    <i class="fas fa-map-marker-alt"></i> Bengaluru, Karnataka
-                  </div>
-                  <span class="exp-badge current">Current</span>
-                </div>
-              </div>
-
-              <div class="exp-project-block">
-                <div class="exp-project-header">
-                  <h4 class="exp-project-name">
-                    Enterprise Onboarding Platform (Coffeebeans-X)
-                  </h4>
-                  <div class="exp-project-stack">
-                    React 18, Vite, Node.js (Express), PostgreSQL (pgvector),
-                    Drizzle ORM, OpenAI, Gemini LLM, AWS S3, Google Drive API,
-                    Tailwind CSS, Shadcn UI
-                  </div>
-                </div>
-                <ul class="exp-list">
-                  <li>
-                    Built full-stack employee onboarding features and an
-                    <strong>AI Policy Assistant (RAG)</strong> using React 18,
-                    Express, PostgreSQL (<strong>pgvector</strong>), and Drizzle
-                    ORM to allow real-time natural language querying of company
-                    policy PDFs.
-                  </li>
-                  <li>
-                    Engineered a
-                    <strong>vector retrieval engine</strong> featuring dynamic
-                    space normalization, HR synonym query expansion, 2D PDF
-                    table chunking, and grounding safety gates to prevent
-                    out-of-scope LLM hallucinations.
-                  </li>
-                  <li>
-                    Integrated <strong>AWS S3 and Google Drive APIs</strong> for
-                    secure document uploading, storage, and management across
-                    employee onboarding and policy administration workflows.
-                  </li>
-                  <li>
-                    Collaborated with DevOps teams on pipeline automation,
-                    environment configuration, and secret management using
-                    Docker, Kubernetes Helm Charts, and ArgoCD.
-                  </li>
-                </ul>
-              </div>
-
-              <div class="exp-project-block">
-                <div class="exp-project-header">
-                  <h4 class="exp-project-name">
-                    Applicant Tracking System (ATS)
-                  </h4>
-                  <div class="exp-project-stack">
-                    React, Vite, FastAPI, PostgreSQL, SendGrid, Google Calendar
-                    API, Docker
-                  </div>
-                </div>
-                <ul class="exp-list">
-                  <li>
-                    Developed end-to-end
-                    <strong>interview management workflows</strong> including
-                    scheduling, rescheduling, cancellation, candidate
-                    communication, and feedback reminders.
-                  </li>
-                  <li>
-                    Integrated
-                    <strong>Google Calendar and Google Meet APIs</strong> for
-                    automated event creation, attendee management, and meeting
-                    link generation.
-                  </li>
-                  <li>
-                    Implemented
-                    <strong>SendGrid-based email workflows</strong> for
-                    interview notifications, candidate communication, feedback
-                    reminders, comment mentions, and vendor activation flows.
-                  </li>
-                  <li>
-                    Built interview-related frontend modules, notification
-                    systems, candidate workflows, and backend API integrations.
-                  </li>
-                  <li>
-                    Developed backend business logic and database workflows
-                    using <strong>FastAPI and PostgreSQL</strong>.
-                  </li>
-                  <li>
-                    Resolved production issues involving calendar
-                    synchronization, email delivery, notifications, permissions,
-                    API workflows, and Docker environments.
-                  </li>
-                </ul>
-              </div>
-
-              <div class="exp-project-block">
-                <div class="exp-project-header">
-                  <h4 class="exp-project-name">Smart EV Charging Platform</h4>
-                  <div class="exp-project-stack">
-                    React Native (Expo), React, Vite, Tailwind CSS, Shadcn UI,
-                    Node.js, Express, Go (Gin), PostgreSQL, GORM, Swagger
-                  </div>
-                </div>
-                <ul class="exp-list">
-                  <li>
-                    Owned development of
-                    <strong>mobile application workflows</strong> for fleet
-                    drivers and EV consumers using React Native and Expo.
-                  </li>
-                  <li>
-                    Built driver-facing features including
-                    <strong>AI-based charging recommendations</strong>, vehicle
-                    dashboards, charging station booking, SOS support, and live
-                    charging session tracking.
-                  </li>
-                  <li>
-                    Developed EV consumer features including station discovery,
-                    live pricing, credits management, V2G sessions,
-                    sustainability tracking, and family account management.
-                  </li>
-                  <li>
-                    Contributed to
-                    <strong>charging station management dashboards</strong>
-                    using React, Vite, Tailwind CSS, and Shadcn UI.
-                  </li>
-                  <li>
-                    Supported backend services by troubleshooting API and
-                    PostgreSQL-related issues across
-                    <strong>Go-based services</strong>.
-                  </li>
-                </ul>
-              </div>
-
-              <div class="exp-project-block">
-                <div class="exp-project-header">
-                  <h4 class="exp-project-name">
-                    Predictive Maintenance Platform
-                  </h4>
-                  <div class="exp-project-stack">
-                    OutSystems, JavaScript, FastAPI
-                  </div>
-                </div>
-                <ul class="exp-list">
-                  <li>
-                    Built UI screens using <strong>OutSystems</strong> and
-                    integrated REST APIs for maintenance, work-order, contract,
-                    fluid-monitoring, and invoice management modules.
-                  </li>
-                  <li>
-                    Implemented routing, state management, custom CSS, and
-                    JavaScript enhancements where platform limitations existed.
-                  </li>
-                  <li>
-                    Worked with camera access, file uploads, and offline
-                    capability.
-                  </li>
-                  <li>
-                    Contributed to <strong>FastAPI backend</strong> feature
-                    updates and bug fixes.
-                  </li>
-                </ul>
-              </div>
-
-              <div class="exp-project-block">
-                <div class="exp-project-header">
-                  <h4 class="exp-project-name">
-                    Slack-Based Lunch Management Application
-                  </h4>
-                  <div class="exp-project-stack">
-                    Node.js, Slack API, Google Sheets API
-                  </div>
-                </div>
-                <ul class="exp-list">
-                  <li>
-                    Resolved production issues related to
-                    <strong>Slack message workflows</strong>, lunch-marking
-                    lifecycle management, and UI consistency.
-                  </li>
-                  <li>
-                    Implemented automated reminder expiration and lunch-window
-                    closure behavior.
-                  </li>
-                  <li>
-                    Fixed synchronization issues between
-                    <strong>Slack interactions and Google Sheets</strong>
-                    updates.
-                  </li>
-                  <li>
-                    Improved reliability of Slack event handling, button
-                    interactions, message updates, and application stability.
-                  </li>
-                </ul>
-              </div>
-
-              <div class="exp-tags">
-                <span>React.js</span><span>React Native</span
-                ><span>Node.js</span> <span>Express</span
-                ><span>GenAI &amp; RAG</span><span>pgvector</span>
-                <span>FastAPI</span><span>Golang</span><span>PostgreSQL</span>
-                <span>AWS S3</span><span>Google Drive API</span
-                ><span>Docker</span> <span>SendGrid</span
-                ><span>Google Calendar API</span><span>Slack API</span>
-              </div>
-            </div>
-
-            <div class="exp-card reveal">
-              <div class="exp-card-top">
-                <div class="exp-company-info">
-                  <div class="exp-company-logo intern">
-                    <i class="fas fa-code"></i>
-                  </div>
-                  <div>
-                    <div class="exp-role">
-                      Software Development Engineer (Intern)
-                    </div>
-                    <div class="exp-company">Coffeebeans Consulting</div>
-                  </div>
-                </div>
-                <div class="exp-meta">
-                  <div class="exp-date">
-                    <i class="far fa-calendar-alt"></i> Feb 2025 – May 2025
-                  </div>
-                  <div class="exp-location">
-                    <i class="fas fa-map-marker-alt"></i> Bengaluru, Karnataka
-                  </div>
-                  <span class="exp-badge">Internship</span>
-                </div>
-              </div>
-
-              <div class="exp-project-block">
-                <div class="exp-project-header">
-                  <h4 class="exp-project-name">Resource Management Platform</h4>
-                  <div class="exp-project-stack">
-                    React.js, Vite, Zustand, Nx Monorepo, Django REST Framework,
-                    PostgreSQL, Vitest
-                  </div>
-                </div>
-                <ul class="exp-list">
-                  <li>
-                    Developed and enhanced frontend features for an internal
-                    resource management platform using
-                    <strong>React.js, Vite, and Zustand</strong>
-                    within an <strong>Nx Monorepo</strong>, supporting staffing,
-                    project allocation, and asset management workflows.
-                  </li>
-                  <li>
-                    Fixed frontend issues and improved user experiences across
-                    role-based workflows for
-                    <strong>Super Admin, Admin, Viewer, and Requester</strong>
-                    users by implementing UI enhancements and access-related
-                    changes.
-                  </li>
-                  <li>
-                    Contributed to backend features and bug fixes using
-                    <strong>Django REST Framework and PostgreSQL</strong>; wrote
-                    frontend tests with <strong>Vitest</strong>.
-                  </li>
-                </ul>
-              </div>
-
-              <div class="exp-tags">
-                <span>React.js</span><span>Vite</span><span>Zustand</span
-                ><span>Django REST</span><span>Nx Monorepo</span
-                ><span>Vitest</span><span>PostgreSQL</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Sidebar: Education + Certifications -->
-          <div class="education-aside">
-            <div class="aside-section-title">
-              <i class="fas fa-graduation-cap"></i> Education
-            </div>
-
-            <div class="edu-card reveal">
-              <div class="edu-year">2021 – 2024</div>
-              <div class="edu-degree">
-                B.Tech — Computer Science &amp; Engineering
-              </div>
-              <div class="edu-school">
-                Sree Vidyanikethan Engineering College
-              </div>
-              <div class="edu-location">
-                <i class="fas fa-map-marker-alt"></i> Tirupati, Andhra Pradesh
-              </div>
-              <div class="edu-score">82.27%</div>
-            </div>
-
-            <div class="edu-card reveal">
-              <div class="edu-year">2018 – 2021</div>
-              <div class="edu-degree">Diploma in Computer Engineering</div>
-              <div class="edu-school">
-                Sri Venkateswara Government Polytechnic
-              </div>
-              <div class="edu-location">
-                <i class="fas fa-map-marker-alt"></i> Tirupati, Andhra Pradesh
-              </div>
-              <div class="edu-score">76.86%</div>
-            </div>
-
-            <div class="aside-section-title" style="margin-top: 2.5rem">
-              <i class="fas fa-certificate"></i> Certifications
-            </div>
-
-            <a
-              href="https://verify.skilljar.com/c/rj9h3sja9pzs"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="cert-mini-card reveal anthropic"
-            >
-              <div class="cert-mini-icon anthropic">
-                <i class="fas fa-robot"></i>
-              </div>
-              <div>
-                <div class="cert-mini-title">Claude 101</div>
-                <div class="cert-mini-sub">
-                  Anthropic · May 2026
-                  <i
-                    class="fas fa-external-link-alt"
-                    style="font-size: 0.6rem; opacity: 0.6; margin-left: 2px"
-                  ></i>
-                </div>
-              </div>
-            </a>
-            <a
-              href="https://verify.skilljar.com/c/bindhfgp3d8q"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="cert-mini-card reveal anthropic"
-            >
-              <div class="cert-mini-icon anthropic">
-                <i class="fas fa-terminal"></i>
-              </div>
-              <div>
-                <div class="cert-mini-title">Claude Code 101</div>
-                <div class="cert-mini-sub">
-                  Anthropic · May 2026
-                  <i
-                    class="fas fa-external-link-alt"
-                    style="font-size: 0.6rem; opacity: 0.6; margin-left: 2px"
-                  ></i>
-                </div>
-              </div>
-            </a>
-            <a
-              href="https://verify.skilljar.com/c/4uugb5czh8bi"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="cert-mini-card reveal anthropic"
-            >
-              <div class="cert-mini-icon anthropic">
-                <i class="fas fa-bolt"></i>
-              </div>
-              <div>
-                <div class="cert-mini-title">Claude Code in Action</div>
-                <div class="cert-mini-sub">
-                  Anthropic · May 2026
-                  <i
-                    class="fas fa-external-link-alt"
-                    style="font-size: 0.6rem; opacity: 0.6; margin-left: 2px"
-                  ></i>
-                </div>
-              </div>
-            </a>
-
-            <div class="cert-mini-card reveal">
-              <div class="cert-mini-icon"><i class="fab fa-python"></i></div>
-              <div>
-                <div class="cert-mini-title">Python For Beginners</div>
-                <div class="cert-mini-sub">Udemy · Completed Nov 2022</div>
-              </div>
-            </div>
-            <div class="cert-mini-card reveal">
-              <div class="cert-mini-icon code"><i class="fas fa-code"></i></div>
-              <div>
-                <div class="cert-mini-title">HTML, CSS, JavaScript</div>
-                <div class="cert-mini-sub">Udemy · Completed Jul 2024</div>
-              </div>
-            </div>
-            <div class="cert-mini-card reveal">
-              <div class="cert-mini-icon data">
-                <i class="fas fa-chart-line"></i>
-              </div>
-              <div>
-                <div class="cert-mini-title">Python 101 for Data Science</div>
-                <div class="cert-mini-sub">
-                  Cognitive Class · Completed Oct 2022
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" class="section-pad">
-      <div class="section-container">
-        <div class="section-label">
-          <span class="label-num">04</span><span class="label-line"></span
-          ><span class="label-text">PROJECTS</span>
-        </div>
-        <h2 class="section-heading">
-          Featured Work<span class="heading-dot">.</span>
-        </h2>
-        <p class="section-sub">
-          Showcasing my best work and technical capabilities
-        </p>
-
-        <div class="projects-grid">
-          <div class="project-card featured reveal">
-            <div class="project-card-inner">
-              <div class="project-number">01</div>
-              <div class="project-top">
-                <div class="project-icon-wrap">
-                  <i class="fab fa-google"></i>
-                </div>
-                <div class="project-links-wrap">
-                  <a
-                    href="https://github.com/epavan162/Google-OAuth-Login-System"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="proj-link"
-                    ><i class="fab fa-github"></i
-                  ></a>
-                </div>
-              </div>
-              <div class="project-featured-label">⭐ Featured</div>
-              <h3 class="project-title">Google OAuth Authentication System</h3>
-              <p class="project-desc">
-                Built a secure authentication platform using Google OAuth 2.0,
-                JWT authentication, and HTTP-only cookies. Implemented public
-                profiles, profile management, privacy controls, account
-                deletion, and activity tracking features. Developed REST APIs
-                using Gin and managed schema migrations using golang-migrate.
-                Containerized frontend and backend services using Docker, Docker
-                Compose, and Nginx.
-              </p>
-              <div class="project-tech-stack">
-                <span>React</span><span>TypeScript</span><span>Go (Gin)</span
-                ><span>PostgreSQL</span><span>Docker</span><span>Nginx</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card featured reveal">
-            <div class="project-card-inner">
-              <div class="project-number">02</div>
-              <div class="project-top">
-                <div class="project-icon-wrap">
-                  <i class="fas fa-building"></i>
-                </div>
-                <div class="project-links-wrap">
-                  <a
-                    href="https://github.com/epavan162/NESTIFY"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="proj-link"
-                    ><i class="fab fa-github"></i
-                  ></a>
-                </div>
-              </div>
-              <div class="project-featured-label">⭐ Featured</div>
-              <h3 class="project-title">
-                Nestify — Multi-Tenant Apartment Management SaaS
-              </h3>
-              <p class="project-desc">
-                Built a full-stack apartment management platform supporting
-                Admin, Resident, Security, and Treasurer roles. Implemented
-                maintenance billing, complaints, visitor management, facility
-                booking, notices, polls, and resident management modules.
-                Designed a multi-tenant architecture with complete data
-                isolation across societies. Developed REST APIs, relational
-                database models, dashboards, analytics, and role-based access
-                controls. Containerized using Docker and Docker Compose.
-              </p>
-              <div class="project-tech-stack">
-                <span>React</span><span>TypeScript</span><span>FastAPI</span
-                ><span>PostgreSQL</span><span>SQLAlchemy</span
-                ><span>Docker</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card featured reveal">
-            <div class="project-card-inner">
-              <div class="project-number">03</div>
-              <div class="project-top">
-                <div class="project-icon-wrap">
-                  <i class="fas fa-mobile-alt"></i>
-                </div>
-                <div class="project-links-wrap">
-                  <a
-                    href="https://github.com/epavan162/edtech-lms-app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="proj-link"
-                    ><i class="fab fa-github"></i
-                  ></a>
-                </div>
-              </div>
-              <div class="project-featured-label">⭐ Featured</div>
-              <h3 class="project-title">
-                The Atelier — Mobile Learning Platform
-              </h3>
-              <p class="project-desc">
-                Built a production-ready LMS mobile application with
-                authentication, course discovery, bookmarking, enrollment, and
-                profile management. Implemented an offline-first architecture
-                using stale-while-revalidate (SWR) caching strategy. Designed a
-                secure two-tier persistence model using SecureStore and
-                AsyncStorage. Optimized performance using LegendList
-                virtualization, React memoization, and debounced search.
-                Implemented CI/CD pipelines using Jest and GitHub Actions.
-              </p>
-              <div class="project-tech-stack">
-                <span>React Native</span><span>Expo</span><span>TypeScript</span
-                ><span>SecureStore</span><span>GitHub Actions</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card featured reveal">
-            <div class="project-card-inner">
-              <div class="project-number">04</div>
-              <div class="project-top">
-                <div class="project-icon-wrap">
-                  <i class="fas fa-robot"></i>
-                </div>
-                <div class="project-links-wrap">
-                  <a
-                    href="https://github.com/epavan162"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="proj-link"
-                    ><i class="fab fa-github"></i
-                  ></a>
-                </div>
-              </div>
-              <div class="project-featured-label">⭐ Featured</div>
-              <h3 class="project-title">
-                Stashlog — AI-Powered Developer Work Logger
-              </h3>
-              <p class="project-desc">
-                Built a full-stack developer work logging platform that converts daily
-                work entries into professional AI-generated standup summaries.
-                Implemented daily and weekly summaries, scheduled email digests,
-                reminders, streak tracking, calendar views, and secure authentication.
-                Automated application deployment and CI/CD workflows using Docker
-                and GitHub Actions.
-              </p>
-              <div class="project-tech-stack">
-                <span>React 19</span><span>TypeScript</span><span>Go (Gin)</span
-                ><span>PostgreSQL</span><span>GORM</span><span>Gemini AI</span
-                ><span>Docker</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card reveal">
-            <div class="project-card-inner">
-              <div class="project-number">05</div>
-              <div class="project-top">
-                <div class="project-icon-wrap sm">
-                  <i class="fas fa-box-open"></i>
-                </div>
-                <a
-                  href="https://github.com/epavan162/Amazon-Web-Scraping"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="proj-link"
-                  ><i class="fab fa-github"></i
-                ></a>
-              </div>
-              <h3 class="project-title">Amazon Web Scraper</h3>
-              <p class="project-desc">
-                Python-based web scraping tool to gather product information
-                from Amazon including title, price, rating, reviews, and
-                availability for analysis.
-              </p>
-              <div class="project-tech-stack">
-                <span>Python</span><span>BeautifulSoup</span
-                ><span>Web Scraping</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card reveal">
-            <div class="project-card-inner">
-              <div class="project-number">06</div>
-              <div class="project-top">
-                <div class="project-icon-wrap sm">
-                  <i class="fas fa-image"></i>
-                </div>
-                <a
-                  href="https://github.com/epavan162/Image-Search-App"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="proj-link"
-                  ><i class="fab fa-github"></i
-                ></a>
-              </div>
-              <h3 class="project-title">Image Search App</h3>
-              <p class="project-desc">
-                Dynamic web application for searching and displaying
-                high-resolution images using Unsplash API with responsive design
-                and direct download options.
-              </p>
-              <div class="project-tech-stack">
-                <span>JavaScript</span><span>Unsplash API</span
-                ><span>HTML/CSS</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card reveal">
-            <div class="project-card-inner">
-              <div class="project-number">07</div>
-              <div class="project-top">
-                <div class="project-icon-wrap sm">
-                  <i class="fab fa-instagram"></i>
-                </div>
-                <a
-                  href="https://github.com/epavan162/User-Data-Retrieval-from-social-media-platform"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="proj-link"
-                  ><i class="fab fa-github"></i
-                ></a>
-              </div>
-              <h3 class="project-title">Social Media Data Retrieval</h3>
-              <p class="project-desc">
-                Python script using Instaloader to fetch public data from
-                Instagram including profile info, posts, and follower counts for
-                data analysis and insights.
-              </p>
-              <div class="project-tech-stack">
-                <span>Python</span><span>Instaloader</span
-                ><span>Data Analysis</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card reveal">
-            <div class="project-card-inner">
-              <div class="project-number">08</div>
-              <div class="project-top">
-                <div class="project-icon-wrap sm">
-                  <i class="fas fa-briefcase"></i>
-                </div>
-                <a
-                  href="https://github.com/epavan162/Job-Application"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="proj-link"
-                  ><i class="fab fa-github"></i
-                ></a>
-              </div>
-              <h3 class="project-title">Job Application Portal</h3>
-              <p class="project-desc">
-                Simple job application frontend with responsive user interface
-                providing seamless experience for job seekers across all
-                devices.
-              </p>
-              <div class="project-tech-stack">
-                <span>HTML</span><span>CSS</span><span>Responsive Design</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card reveal">
-            <div class="project-card-inner">
-              <div class="project-number">09</div>
-              <div class="project-top">
-                <div class="project-icon-wrap sm">
-                  <i class="fas fa-file-code"></i>
-                </div>
-                <a
-                  href="https://github.com/epavan162/Content-Management-Tool"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="proj-link"
-                  ><i class="fab fa-github"></i
-                ></a>
-              </div>
-              <h3 class="project-title">Content Management Tool</h3>
-              <p class="project-desc">
-                Simple content management system developed during internship
-                featuring static site generation and easy content updates.
-              </p>
-              <div class="project-tech-stack">
-                <span>HTML</span><span>CSS</span><span>JavaScript</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card reveal">
-            <div class="project-card-inner">
-              <div class="project-number">10</div>
-              <div class="project-top">
-                <div class="project-icon-wrap sm">
-                  <i class="fas fa-list-check"></i>
-                </div>
-                <a
-                  href="https://github.com/epavan162/Octanet-Services-Pvt-Ltd---Web-Development-Internship/tree/main/ToDo"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="proj-link"
-                  ><i class="fab fa-github"></i
-                ></a>
-              </div>
-              <h3 class="project-title">Todo Application</h3>
-              <p class="project-desc">
-                Interactive todo list application with add, edit, and delete
-                functionality and local storage persistence for managing daily
-                tasks efficiently.
-              </p>
-              <div class="project-tech-stack">
-                <span>HTML</span><span>CSS</span><span>JavaScript</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACHIEVEMENTS -->
-    <section id="achievements" class="section-pad">
-      <div class="section-container">
-        <div class="section-label">
-          <span class="label-num">05</span><span class="label-line"></span
-          ><span class="label-text">ACHIEVEMENTS</span>
-        </div>
-        <h2 class="section-heading">
-          Milestones<span class="heading-dot">.</span>
-        </h2>
-        <p class="section-sub">
-          Recognition and accomplishments throughout my journey
-        </p>
-
-        <div class="achievements-row">
-          <div class="ach-card reveal">
-            <div class="ach-glow"></div>
-            <div class="ach-icon"><i class="fas fa-terminal"></i></div>
-            <div class="ach-num-wrap">
-              <span class="ach-num counter" data-target="250">0</span
-              ><span class="ach-plus">+</span>
-            </div>
-            <div class="ach-label">Coding Problems Solved</div>
-            <div class="ach-desc">
-              Across HackerRank, LeetCode, and CodeChef platforms
-            </div>
-          </div>
-
-          <div class="ach-card special reveal">
-            <div class="ach-glow"></div>
-            <div class="ach-icon special"><i class="fas fa-medal"></i></div>
-            <div class="ach-num-wrap">
-              <span class="ach-num merit">Merit</span>
-            </div>
-            <div class="ach-label">Letter of Merit — Cisco</div>
-            <div class="ach-desc">
-              Signed by Cisco CEO for scoring over 76% in CCNA final exam at
-              Cisco Networking Academy
-            </div>
-          </div>
-
-          <div class="ach-card reveal">
-            <div class="ach-glow"></div>
-            <div class="ach-icon"><i class="fas fa-certificate"></i></div>
-            <div class="ach-num-wrap">
-              <span class="ach-num counter" data-target="5">0</span
-              ><span class="ach-plus">+</span>
-            </div>
-            <div class="ach-label">Professional Certifications</div>
-            <div class="ach-desc">
-              In Python, Web Development, and Data Science
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="section-pad">
-      <div class="section-container">
-        <div class="section-label">
-          <span class="label-num">06</span><span class="label-line"></span
-          ><span class="label-text">CONTACT</span>
-        </div>
-        <div class="contact-layout">
-          <div class="contact-left">
-            <h2 class="section-heading">
-              Let's Work<br />Together<span class="heading-dot">.</span>
-            </h2>
-            <p class="contact-sub">
-              Have a project or opportunity? Feel free to reach out!
-            </p>
-            <div class="contact-info-list">
-              <a
-                href="mailto:epavan162@gmail.com"
-                class="contact-info-item reveal"
-              >
-                <div class="ci-icon"><i class="fas fa-envelope"></i></div>
-                <div class="ci-text">
-                  <span class="ci-label">Email</span>
-                  <span class="ci-value">epavan162@gmail.com</span>
-                </div>
-                <i class="fas fa-arrow-right ci-arrow"></i>
-              </a>
-              <a href="tel:+919490131185" class="contact-info-item reveal">
-                <div class="ci-icon"><i class="fas fa-phone"></i></div>
-                <div class="ci-text">
-                  <span class="ci-label">Phone</span>
-                  <span class="ci-value">+91 9490131185</span>
-                </div>
-                <i class="fas fa-arrow-right ci-arrow"></i>
-              </a>
-              <div class="contact-info-item no-link reveal">
-                <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
-                <div class="ci-text">
-                  <span class="ci-label">Location</span>
-                  <span class="ci-value">Bengaluru, Karnataka, India</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="contact-right reveal">
-            <div class="contact-card">
-              <p class="contact-card-title">Qucik Connect</p>
-              <div class="contact-btn-group">
-                <a
-                  href="https://wa.me/919490131185?text=Hi%20Pavan%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity%20with%20you."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="contact-btn whatsapp"
-                >
-                  <i class="fab fa-whatsapp"></i><span>Message on WhatsApp</span
-                  ><i class="fas fa-external-link-alt btn-ext"></i>
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/pavan-kalyan-edagottu-281681236/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="contact-btn linkedin"
-                >
-                  <i class="fab fa-linkedin-in"></i
-                  ><span>Connect on LinkedIn</span
-                  ><i class="fas fa-external-link-alt btn-ext"></i>
-                </a>
-                <a href="mailto:epavan162@gmail.com" class="contact-btn email">
-                  <i class="fas fa-envelope"></i><span>Send an Email</span
-                  ><i class="fas fa-external-link-alt btn-ext"></i>
-                </a>
-              </div>
-              <div class="contact-social-row">
-                <a
-                  href="https://github.com/epavan162"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="cs-btn"
-                  ><i class="fab fa-github"></i
-                ></a>
-                <a
-                  href="https://www.linkedin.com/in/pavan-kalyan-edagottu-281681236/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="cs-btn"
-                  ><i class="fab fa-linkedin-in"></i
-                ></a>
-                <a href="mailto:epavan162@gmail.com" class="cs-btn"
-                  ><i class="fas fa-envelope"></i
-                ></a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-      <div class="footer-inner">
-        <div class="logo">
-          <span class="logo-bracket">[</span
-          ><span class="logo-text">pavan.dev</span
-          ><span class="logo-bracket">]</span>
-        </div>
-        <p class="footer-text">
-          &copy; 2026 Pavan Kalyan Edagottu. All rights reserved.
-        </p>
-        <div class="footer-links">
-          <a
-            href="https://github.com/epavan162"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><i class="fab fa-github"></i
-          ></a>
-          <a
-            href="https://www.linkedin.com/in/pavan-kalyan-edagottu-281681236/"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><i class="fab fa-linkedin-in"></i
-          ></a>
-          <a href="mailto:epavan162@gmail.com" class="social-icon"
-            ><i class="fas fa-envelope"></i
-          ></a>
-        </div>
+    <footer class="foot">
+      <div class="container foot-in">
+        <p>© <span id="year">2026</span> Pavan Kalyan Edagottu</p>
+        <p class="foot-time"><span class="pulse" aria-hidden="true"></span> Local time · <span id="clock">--:--</span> IST</p>
+        <p><a href="assets/Pavan_Kalyan_Edagottu_Resume.pdf" download>Resume (PDF)</a> · <a href="#home">Back to top ↑</a></p>
       </div>
     </footer>
 
-    <script src="scripts.js"></script>
-    <script src="pavan-ai.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+    <script src="scripts.js?v=6.3" defer></script>
+    <script src="pavan-ai.js" defer></script>
   </body>
 </html>

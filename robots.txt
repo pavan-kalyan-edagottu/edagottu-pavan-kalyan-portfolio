@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Point to sitemap
-Sitemap: https://edagottu-pavan-kalyan-portfolio.netlify.app/sitemap.xml
+Sitemap: https://pavan-kalyan-edagottu.netlify.app/sitemap.xml
