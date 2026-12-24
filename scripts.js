@@ -149,9 +149,27 @@
     const place = () => side.style.setProperty("--wy", `${Math.round(be.offsetTop + be.offsetHeight / 2 - side.offsetTop)}px`);
     place(); new ResizeObserver(place).observe(be);
     new IntersectionObserver(([e]) => map.classList.toggle("still", !e.isIntersecting)).observe(map);
-    const lit = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("lit", e.isIntersecting)), { rootMargin: "-38% 0px -38% 0px" });
-    $$(".st-layer").forEach((l) => lit.observe(l));
+    /* one request travels: each block lights up in turn, and waits while you read it */
+    const line = [".st-fe", ".st-be", ".st-int", ".st-ai", ".st-db", ".st-ops"].map((s) => $(s)); let n = -1;
+    const go = () => { if (map.classList.contains("still") || map.matches(":hover") || document.hidden) return; n = (n + 1) % line.length; line.forEach((l, i) => l.classList.toggle("lit", i === n)); };
+    if (!calm) setInterval(go, 1500);
   }
+
+  /* ---------- How I got here: the line draws itself once you reach it ---------- */
+  if (!calm) {
+    const fl = $(".fl"); fl.classList.add("wait");
+    new IntersectionObserver(([e], me) => {
+      if (!e.isIntersecting) return;
+      me.disconnect();
+      const p = $$("svg.fl-a path", fl).find((x) => x.getBoundingClientRect().width), box = p.ownerSVGElement, v = box.viewBox.baseVal, r = box.getBoundingClientRect(), all = p.getTotalLength();
+      let len = 0, was; for (let i = 0; i <= 120; i++) { const q = p.getPointAtLength((all * i) / 120), x = (q.x * r.width) / v.width, y = (q.y * r.height) / v.height; if (was) len += Math.hypot(x - was[0], y - was[1]); was = [x, y]; }
+      fl.style.setProperty("--len", Math.ceil(len) + 2 + "px"); fl.classList.remove("wait"); fl.classList.add("go");
+      setTimeout(() => fl.classList.remove("go"), 17000);
+    }, { threshold: 0.3 }).observe(fl);
+  }
+
+  /* ---------- Section scenes rest when out of view ---------- */
+  { const seen = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("rest", !e.isIntersecting))); $$(".sc").forEach((s) => seen.observe(s)); }
 
   /* ---------- Quick view and copy ---------- */
   $$("[data-dlg]").forEach((b) => b.addEventListener("click", () => document.getElementById(b.dataset.dlg).showModal()));
@@ -234,14 +252,80 @@
     steps.forEach((b, i) => b.addEventListener("click", () => { playing = false; label(); show(i + 1); wait(); }));
   }
 
-  /* the 7 project icons say their name */
+  /* ---------- First page background: quiet 0s, 1s and code words. Each step of the app sends a wave through them ---------- */
   {
-    const note = $(".h-pr p span"), first = note.textContent;
-    $$(".h-pr a").forEach((a) => { const on = () => { note.textContent = a.title; }, off = () => { note.textContent = first; }; a.addEventListener("pointerenter", on); a.addEventListener("focus", on); a.addEventListener("pointerleave", off); a.addEventListener("blur", off); });
+    const home = $(".hero"), box = $(".sg"), [base, cv] = $$(".bits"), bx = base.getContext("2d"), ctx = cv.getContext("2d"), small = innerWidth < 700;
+    const words = [
+      "<App />", "useState()", "useEffect()", "props", "Card.tsx", "npm run build", "flex", "onClick",
+      "async def", "await", "return", "import", "router.get()", "type Plan", "try / except", "JWT",
+      "GET /slots", "POST /book", "PUT", "PATCH", "DELETE", "/api/v1", "/api/v2", "v2.1.0", "{ json }", "webhook",
+      "200 OK", "201 Created", "204", "301", "400", "401", "403 Forbidden", "404 Not Found", "409 Conflict", "422", "429", "500", "502", "503",
+      "SELECT", "FROM slots", "JOIN", "WHERE id", "INDEX", "COMMIT", "pgvector", "migrate up",
+      "agent.run()", "prompt", "few-shot", "system:", "tokens", "embed()", "RAG", "tool_call", "evals", "guardrail", "context", "StateGraph",
+      "git push", "docker build", "npm test", "CI passed", "deploy",
+    ];
+    const CW = 24, RH = 30; let W = 0, H = 0, cells = [], drops = [], names = [], stars = [], star = 0, glow = "", waves = [], last = 0, lit = [];
+    const paint = (c, o, a) => { c.globalAlpha = a; c.fillText(o.t, o.x, o.y); };
+    const size = () => {
+      const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, small ? 1 : 1.5); W = r.width; H = r.height;
+      [cv, base].forEach((c) => { c.width = W * d; c.height = H * d; c.getContext("2d").setTransform(d, 0, 0, d, 0, 0); });
+      cells = []; let s = 7, next = 0; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      /* no digits behind words or buttons */
+      const text = document.createRange(); text.selectNodeContents($(".h-say"));
+      const keep = [...text.getClientRects(), ...$$(".h-id, .h-line, .h-act, .btn-t, .nums, .sg-apps, .sg-play, .sg-flow, .sg-say", home).map((e) => e.getBoundingClientRect())].map((k) => [k.left - r.left - 12, k.top - r.top - 4, k.right - r.left + 8, k.bottom - r.top + 16]);
+      const free = (x, y, w) => !keep.some((k) => x + w > k[0] && x < k[2] && y > k[1] && y < k[3]);
+      const app = [".sg-win", ".sg-ph"].map((q) => $(q).getBoundingClientRect()).map((k) => [k.left - r.left - 10, k.top - r.top - 2, k.right - r.left + 10, k.bottom - r.top + 16]);
+      const open = (x, y, w) => !app.some((k) => x + w > k[0] && x < k[2] && y > k[1] && y < k[3]);
+      const order = [...words].sort(() => rnd() - 0.5);
+      const cols = Math.ceil(W / CW), rows = Math.ceil(H / RH);
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+        let w = rnd() < 0.11 ? order[next % order.length] : "";
+        if (w && (!open(x * CW + 6, y * RH + 20, w.length * 8.6) || !free(x * CW + 6, y * RH + 20, w.length * 8.6) || x * CW + 6 + w.length * 8.6 > W)) w = "";
+        if (w) next += 1;
+        const o = { x: x * CW + 6, y: y * RH + 20, c: x, r: y, w: w.length, t: w || (rnd() < 0.5 ? "0" : "1") }, wide = o.t.length * 8.6;
+        const under = app.some((k) => o.x > k[0] + 14 && o.x + wide < k[2] - 14 && o.y > k[1] + 24 && o.y < k[3] - 24);
+        if (!under && free(o.x, o.y, wide) && o.x + wide < W) cells.push(o);
+        if (w) x += Math.ceil((w.length * 8.6) / CW);
+      }
+      names = cells.filter((o) => o.w); stars = [];
+      drops = Array.from({ length: Math.round(cols / 3) }, () => ({ c: Math.floor(rnd() * cols), y: rnd() * rows, v: 3 + rnd() * 5 }));
+      tint();
+    };
+    const tint = () => {
+      glow = getComputedStyle(box).getPropertyValue("--glow").trim();
+      bx.clearRect(0, 0, W, H); ctx.clearRect(0, 0, W, H); lit = []; [bx, ctx].forEach((c) => { c.font = "500 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"; c.fillStyle = glow; });
+      cells.forEach((o) => paint(bx, o, o.w ? 0.36 : 0.15)); draw(0);
+    };
+    /* a word changes to the next term of the same size, then glows */
+    const swap = (o) => {
+      if (stars.some((k) => k.o === o)) return;
+      const n = words.findIndex((w) => w.length <= o.w && w.length > o.w - 4 && !names.some((k) => k.t === w));
+      if (n >= 0) { bx.clearRect(o.x - 2, o.y - 14, o.w * 8.6 + 4, 20); o.t = words[n]; words.push(...words.splice(n, 1)); paint(bx, o, 0.36); }
+      stars.push({ o, t: 0 });
+    };
+    const draw = (dt) => {
+      lit.forEach((o) => ctx.clearRect(o.x - 2, o.y - 14, o.w ? o.w * 8.6 + 4 : 13, 20)); lit = []; if (calm) return;
+      const rows = H / RH, by = {}; drops.forEach((p) => { p.y += p.v * dt; if (p.y > rows + 9) { p.y = -2; p.c = Math.floor(Math.random() * (W / CW)); } (by[p.c] ||= []).push(p.y); });
+      waves = waves.filter((w) => (w.r += 620 * dt) < w.max);
+      /* one word after another lights up softly */
+      star -= dt; if (star <= 0 && names.length) { star = 0.4; swap(names[Math.floor(Math.random() * names.length)]); }
+      stars = stars.filter((k) => (k.t += dt) < 2); stars.forEach((k) => { paint(ctx, k.o, 0.85 * Math.sin((Math.PI * k.t) / 2)); lit.push(k.o); });
+      cells.forEach((o) => {
+        let a = 0; (by[o.c] || []).forEach((y) => { const k = y - o.r; if (k >= 0 && k < 8) a = Math.max(a, 0.62 * (1 - k / 8)); });
+        waves.forEach((w) => { const k = Math.abs(Math.hypot(o.x - w.x, o.y - w.y) - w.r); if (k < 80) a = Math.max(a, 0.75 * (1 - k / 80) * (1 - w.r / w.max)); });
+        if (a > 0.05) { paint(ctx, o, a); lit.push(o); }
+      });
+    };
+    const loop = (t) => { requestAnimationFrame(loop); if (t - last < (small ? 90 : 50) || document.hidden || home.classList.contains("still") || $(".sg-play.off")) return; draw(Math.min((t - last) / 1000, 0.1)); last = t; };
+    const wave = () => { const a = $(".sg-view").getBoundingClientRect(), b = cv.getBoundingClientRect(); waves.push({ x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2, r: a.width * 0.3, max: Math.max(W, 700) * 0.85 }); };
+    const start = () => {
+      size(); [base, cv].forEach((c) => c.classList.add("on")); let app = home.dataset.app;
+      new MutationObserver(() => { if (app !== home.dataset.app) { app = home.dataset.app; tint(); } if (!calm && waves.length < 3) wave(); }).observe(home, { attributes: true, attributeFilter: ["data-app", "data-layer"] });
+      new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) size(); }).observe(cv);
+      if (!calm) requestAnimationFrame(loop);
+    };
+    if (document.readyState === "complete") setTimeout(start, move ? 1500 : 60); else addEventListener("load", () => setTimeout(start, move ? 1500 : 60));
   }
-
-  const road = $(".road2");
-  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => road.classList.toggle("still", !e.isIntersecting)).observe(road);
 
   const copy = $("#copy");
   copy.addEventListener("click", async () => {
@@ -300,12 +384,6 @@
   /* one calm entrance per block, always the same */
   const rise = (sel, y = 56) => $$(sel).forEach((el) => gsap.from(el, { y, opacity: 0, duration: 1.1, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: el, start: "top 92%", once: true } }));
   rise(".do h2, .work-h h2, .own h2, .skills h2, .trip h2, .contact h2, .zlp, .world, .op", 56);
-  /* the line and its stops arrive together: each stop shows when the line reaches it */
-  {
-    const li = $$("li", road), t = gsap.timeline({ scrollTrigger: { trigger: road, start: "top 85%", once: true } });
-    t.fromTo(road, { "--r": 0 }, { "--r": 1, duration: 0.9, ease: "none" }, 0);
-    li.forEach((el, i) => t.from(el, { opacity: 0, y: 16, duration: 0.35, ease: "power3.out", clearProps: "transform,opacity" }, i ? (0.9 * i) / (li.length - 1) - 0.08 : 0));
-  }
   $$(".st-layer").forEach((el) => {
     gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: el, start: "top 90%", once: true } })
       .from(el, { y: 44, opacity: 0, duration: 0.9 })
