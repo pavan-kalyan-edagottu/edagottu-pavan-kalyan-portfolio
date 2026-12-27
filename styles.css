@@ -1263,7 +1263,7 @@ mark { display: inline-block; padding: 2px 9px; border-radius: 7px; background: 
 @media (min-width: 1101px) { .hero .btn-t { white-space: nowrap; } }
 @media (min-width: 1101px) and (max-height: 820px) { .sg-win .sg-w0 .sg-r:nth-child(3) { display: none; } }
 /* ---------- first page background ---------- */
-.bits { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s; -webkit-mask: linear-gradient(90deg, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.34) 6%, rgb(0 0 0 / 0.34) 34%, #000 46%); mask: linear-gradient(90deg, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.34) 6%, rgb(0 0 0 / 0.34) 34%, #000 46%); } .bits.on { opacity: 1; }
+.bits { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.3s; -webkit-mask: linear-gradient(90deg, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.34) 6%, rgb(0 0 0 / 0.34) 34%, #000 46%); mask: linear-gradient(90deg, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.34) 6%, rgb(0 0 0 / 0.34) 34%, #000 46%); } .bits.on { opacity: 1; }
 @media (max-width: 1100px) { .bits { -webkit-mask: linear-gradient(rgb(0 0 0 / 0.4) 24%, #000 34%, #000 58%, rgb(0 0 0 / 0.4) 68%); mask: linear-gradient(rgb(0 0 0 / 0.4) 24%, #000 34%, #000 58%, rgb(0 0 0 / 0.4) 68%); } }
 @media (max-width: 640px) { .bits { -webkit-mask: linear-gradient(rgb(0 0 0 / 0.5) 13%, rgb(0 0 0 / 0.8) 20%, rgb(0 0 0 / 0.8) 58%, rgb(0 0 0 / 0.5) 64%); mask: linear-gradient(rgb(0 0 0 / 0.5) 13%, rgb(0 0 0 / 0.8) 20%, rgb(0 0 0 / 0.8) 58%, rgb(0 0 0 / 0.5) 64%); } }
 @media (prefers-reduced-motion: reduce) { .bits { transition: none; } }
@@ -1318,3 +1318,30 @@ mark { display: inline-block; padding: 2px 9px; border-radius: 7px; background: 
 @media (max-width: 350px) { .smap .st-proto { gap: 3px; margin-inline: -8px; font-size: 0.75rem; } .st-proto b { padding: 4px 6px; letter-spacing: -0.035em; } .certs a { gap: 7px; padding-inline: 11px; } }
 /* ---------- journey popup: no shade behind the active step ---------- */
 .jn.cur { background: none; }
+
+/* ---------- touch: a press that follows the button's own shape, not the browser's box ---------- */
+html { -webkit-tap-highlight-color: transparent; } a, button, summary, label { touch-action: manipulation; }
+@media (hover: none) { :is(a, button, summary):active { filter: brightness(0.84); scale: 0.97; } }
+/* ---------- phones: the small mobile has the shape of a real one ---------- */
+@media (max-width: 640px) {
+  .sg-view { --pw: clamp(106px, (100svh - 488px) * 0.47, 150px); } .sg-main { padding-right: calc(var(--pw) - 18px); }
+  .sg-ph { width: var(--pw); height: 100%; padding: 3px; border-radius: 20px; box-shadow: 0 0 0 1.5px #7463a8, 0 26px 40px -18px rgb(12 0 50 / 0.9); }
+  .sg-ph::before, .sg-ph::after { content: ""; position: absolute; z-index: -1; width: 3px; border-radius: 2px; background: #7463a8; } .sg-ph::before { right: -4px; top: 27%; height: 26px; } .sg-ph::after { left: -4px; top: 22%; height: 15px; box-shadow: 0 20px 0 #7463a8; }
+  .sg-scr { gap: 5px; padding: 5px 6px 4px; border-radius: 17px; } .sg-scr::after { content: ""; flex: none; align-self: center; width: 34%; height: 3px; border-radius: 3px; background: #120726; }
+  .sg-sb { padding-inline: 3px; line-height: 1.1; } .sg-sb u { width: 26px; height: 8px; } .sg-ph .sg-r { padding-inline: 7px; } .sg-ph .sg-cta { flex: none; white-space: nowrap; margin-top: 0; }
+}
+@media (max-width: 640px) and (max-height: 760px) { .sg-ph .sg-p1 .sg-r:nth-child(2), .sg-ph .sg-p1 .sg-r em, .sg-evt .sg-cta .ic, .sg-inp { display: none !important; } .sg-ph .sg-r { padding-inline: 6px; } .sg-ph .sg-p0 .sg-r small { letter-spacing: -0.055em; } .sg-bat { padding-block: 6px; } }
+@media (max-width: 640px) and (min-height: 820px) { .sg-scr, .sg-p { gap: 9px; } .sg-scr { padding-inline: 8px; } .sg-ph .sg-tt b { font-size: 0.95rem; } .sg-bat { gap: 6px 8px; padding: 11px 10px; } .sg-bat b { font-size: 1.35rem; } .sg-bat u { height: 8px; } .sg-ph .sg-rows { gap: 8px; } .sg-ph .sg-r { padding: 10px; } .sg-ph .sg-r b { font-size: 0.86rem; } .sg-ph .sg-r em { bottom: 9px; right: 8px; } .sg-evt { gap: 4px; padding: 11px 10px; } .sg-ph .sg-cta { padding-block: 9px; } }
+
+/* ---------- home: the three app buttons stand apart, with equal room inside ---------- */
+.sg-apps { gap: 8px; }
+@media (min-width: 1101px) and (max-width: 1400px) { .sg-apps { gap: 5px; } }
+@media (max-width: 640px) {
+  .sg-top { gap: 8px; } .sg-apps { gap: 6px; padding: 0; border-radius: 0; background: none; } .hero .sg-play { width: 44px; height: 44px; box-shadow: none; }
+  .sg-apps button { flex: 1 1 auto; padding: 0 6px; font-size: 0.84rem; letter-spacing: -0.01em; background: rgb(10 3 32 / 0.62); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.26); } .sg-apps button[aria-pressed="true"] { box-shadow: none; }
+}
+@media (min-width: 390px) and (max-width: 640px) { .sg-apps { gap: 8px; } .sg-apps button { font-size: 0.9rem; } }
+@media (max-width: 350px) { .sg-top { gap: 6px; } .sg-apps { gap: 5px; } .sg-apps button { padding: 0 3px; font-size: 0.76rem; letter-spacing: -0.02em; } }
+/* ---------- home, learning app: each agent's box, icon and name light up together ---------- */
+.sg .sg-ag span { color: #4b4560; } .sg.g3 .sg-ag span { color: #fff; } .sg .sg-ag span * { color: inherit; transition: none; }
+.sg .sg-ag span:nth-child(2) { transition-delay: 0.25s; } .sg .sg-ag span:nth-child(3) { transition-delay: 0.5s; } .sg .sg-ag span:nth-child(4) { transition-delay: 0.75s; }

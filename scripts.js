@@ -324,7 +324,10 @@
       new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) size(); }).observe(cv);
       if (!calm) requestAnimationFrame(loop);
     };
-    if (document.readyState === "complete") setTimeout(start, move ? 1500 : 60); else addEventListener("load", () => setTimeout(start, move ? 1500 : 60));
+    /* drawn at once, before the entrance moves anything. Checked again when the font has arrived */
+    const spot = () => $$(".h-say, .h-line, .h-act, .sg-win, .sg-ph, .sg-flow", home).map((e) => { const k = e.getBoundingClientRect(), r = cv.getBoundingClientRect(); return [k.left - r.left, k.top - r.top, k.right - r.left, k.bottom - r.top]; }).flat();
+    start(); const was = spot();
+    document.fonts.ready.then(() => setTimeout(() => { if (spot().some((v, i) => Math.abs(v - was[i]) > 3)) size(); }, move ? 1500 : 60));
   }
 
   const copy = $("#copy");
