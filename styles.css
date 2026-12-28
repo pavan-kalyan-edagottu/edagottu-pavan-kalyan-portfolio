@@ -1350,3 +1350,7 @@ html { -webkit-tap-highlight-color: transparent; } a, button, summary, label { t
 @media (max-width: 519px) and (max-height: 500px) { .dock a { flex-direction: column; min-height: 48px; gap: 1px; } }
 @media (max-width: 374px) { .dock a { letter-spacing: -0.02em; } }
 @media (max-width: 350px) { .sg-bar { gap: 4px; padding-left: 8px; } .sg-bar > i { width: 6px; height: 6px; } .sg-bar > span { margin-left: 1px; padding: 0 6px; font-size: 0.75rem; letter-spacing: -0.045em; } }
+
+/* ---------- home demo: list rows slide in at full strength, so the small text is never faint ---------- */
+.g2 .sg-r > * { animation-name: sg-slide; }
+@keyframes sg-slide { from { transform: translateY(8px); } }
