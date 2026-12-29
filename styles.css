@@ -1240,18 +1240,20 @@ mark { display: inline-block; padding: 2px 9px; border-radius: 7px; background: 
 @media (prefers-reduced-motion: reduce) { .sc * { animation: none !important; } }
 /* ---------- skills: the map, with clear blocks and nodes ---------- */
 @media (min-width: 1101px) { .sc-stack svg { right: max(60px, calc(50% - 720px)); top: 24px; width: 250px; } }
-.sk-legend .lvl i { background: var(--sun); } .st-layer { padding: 20px 24px; border: 1.5px solid #6a4fc0; background: linear-gradient(135deg, #38207e, #24125a); box-shadow: 0 24px 50px -34px #000; transition: border-color 0.5s, box-shadow 0.5s, transform 0.5s var(--ease); }
-.st-ai { background: linear-gradient(135deg, #4a28a8, #2a1468); border-color: transparent; } .st-ico { background: #fff; border-color: #fff; color: var(--v-main); }
+.sk-legend .lvl i { background: var(--sun); } .st-layer { padding: 20px 24px; border: 1.5px solid #6a4fc0; background: linear-gradient(135deg, #38207e, #24125a); box-shadow: 0 24px 50px -34px #000; transition: border-color 0.5s, box-shadow 0.5s; }
+.st-ai { background: linear-gradient(135deg, #4a28a8, #2a1468); border-color: #a78bfa; } .st-ico { background: #fff; border-color: #fff; color: var(--v-main); } .st-ai::after { display: none; }
 .st-layer .tk { gap: 9px; min-height: 42px; padding: 5px 14px; border: 0; background: #fff; color: var(--ink); box-shadow: 0 5px 14px -8px rgb(0 0 0 / 0.7); } .st-layer .tk:not([data-lv]) { background: #ddd3ff; }
-.st-layer .tk .lg { padding: 0; background: none; } .st-layer .tk:hover { background: #fff3d6; }
+.st-layer .tk .lg { padding: 0; background: none; } .st-layer .tk:hover { background: #fff3d6; } .st-layer .tk > .ic { width: 21px; height: 21px; color: var(--v-main); }
 .tk .lvl i { background: var(--v-main); } .tk[data-lv="4"] > .lvl i:nth-child(n+4), .tk[data-lv="3"] > .lvl i:nth-child(n+3), .tk[data-lv="2"] > .lvl i:nth-child(n+2) { background: #d5caf2; }
-.st-layer.lit { border-color: var(--sun); box-shadow: 0 0 0 2px var(--sun), 0 0 60px -6px rgb(255 181 32 / 0.5); transform: translateY(-3px); } .st-layer.lit .tk { animation: tk-hop 0.55s var(--ease) both; } .st-layer.lit .tk:nth-child(3n+2) { animation-delay: 0.08s; } .st-layer.lit .tk:nth-child(3n) { animation-delay: 0.16s; }
-@keyframes tk-hop { 40% { transform: translateY(-6px); background: #ffd27a; } }
 .st-wire { width: 4px; border-radius: 4px; background: linear-gradient(#8a6cf0, #c9baff, #8a6cf0); box-shadow: 0 0 16px rgb(167 139 250 / 0.6); } .st-wire i::before { left: -5px; width: 14px; height: 14px; box-shadow: 0 0 18px 3px var(--sun); } .st-wire i:last-child::before { background: #fff; box-shadow: 0 0 18px 3px #c4b5fd; }
+/* one light goes down each line once, and the box it reaches glows once */
+.smap .st-wire i { opacity: 0; animation: none; } .smap .st-wire i:last-child, .smap .st-int::after, .smap .st-ops::after { display: none; }
+.st-link.run .st-wire i:first-child { animation: st-down 1.3s ease-in-out both; } .st-link.run + .st-layer { animation: st-glow 1.8s ease-out 1.1s; }
+@media (min-width: 1181px) { .smap .st-ai { align-self: stretch; } } .st-layer .tk .lg:is([src*="zoho"], [src*="sqlalchemy"]) { width: 34px; }
+@keyframes st-glow { 25% { border-color: var(--sun); box-shadow: 0 0 0 2px var(--sun), 0 0 50px -8px rgb(255 181 32 / 0.5); } }
 .st-proto { left: calc(50% + 22px); padding: 4px 13px; border-radius: 20px; background: #3f248c; color: #fff; font-weight: 650; }
 .st-side::before { background: #a78bfa; } .st-int::after { width: 12px; height: 12px; margin-top: -2px; background: var(--sun); box-shadow: 0 0 16px 2px var(--sun); }
 .sk-ai { border-color: #6a4fc0; background: linear-gradient(135deg, #38207e, #24125a); } .ai-l li { background: #fff; color: var(--ink); } .ai-l li span { color: #574d70; } .ai-l li .ic { color: var(--v-main); }
-@media (prefers-reduced-motion: reduce) { .st-layer.lit .tk { animation: none; } }
 .trip h3 { margin-top: 44px; }
 /* ---------- contact: every way to reach me ---------- */
 .contact { background: radial-gradient(50% 90% at 76% 50%, #5b34d6 0, rgb(91 52 214 / 0) 100%), #1c0c44; padding-block: clamp(56px, 6vw, 96px) clamp(110px, 9vw, 140px); } .contact .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 30px clamp(30px, 5vw, 90px); align-items: center; } .contact .mail { margin: 26px 0 20px; font-size: clamp(1.5rem, 2.9vw, 2.7rem); }
@@ -1308,7 +1310,7 @@ mark { display: inline-block; padding: 2px 9px; border-radius: 7px; background: 
 .reach span { display: grid; gap: 2px; } .reach b { font-size: 1.25rem; font-weight: 750; line-height: 1.25; } .reach small { color: #e6dcff; font-size: 1rem; } .reach a > .ic { font-size: 1.3rem; opacity: 0.8; }
 .reach a:hover b { color: var(--sun); text-decoration: underline; text-underline-offset: 4px; }
 /* ---------- skills: what two layers share ---------- */
-.smap .st-proto { left: 0; right: 0; width: auto; max-width: none; white-space: nowrap; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 0; background: none; } .st-proto b { padding: 5px 15px; border-radius: 20px; background: #3f248c; color: #fff; font-weight: 650; } .st-proto b:first-child { justify-self: end; } .st-proto b:last-child { justify-self: start; } .st-proto b:nth-child(2) { background: var(--sun); color: var(--ink); font-weight: 750; }
+.smap .st-proto { left: 0; right: 0; width: auto; max-width: none; white-space: nowrap; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 0; background: none; } .st-proto b { padding: 5px 15px; border-radius: 20px; background: #3f248c; color: #fff; font-weight: 650; } .st-proto b:first-child { justify-self: end; } .st-proto b:last-child { justify-self: start; }
 @media (max-width: 480px) { .smap .st-proto { gap: 6px; } .st-proto b { padding: 4px 10px; } }
 /* ---------- phones: the menu never covers the two main buttons ---------- */
 @media (max-width: 640px) { .sg-view { height: clamp(218px, 100svh - 488px, 340px); } }

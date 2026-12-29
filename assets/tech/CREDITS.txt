@@ -1,0 +1,7 @@
+Logos belong to their owners and are used only to name the tools.
+Files come from these free icon sets:
+- Devicon, MIT License, Copyright (c) 2015 konpa
+- theSVG, MIT License
+- Tabler Icons, MIT License, Copyright (c) Pawel Kuna
+- LobeHub Icons, MIT License, Copyright (c) 2023 LobeHub
+- Simple Icons and gilbarbara/logos, CC0 1.0

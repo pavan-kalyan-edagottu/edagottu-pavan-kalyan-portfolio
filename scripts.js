@@ -149,10 +149,11 @@
     const place = () => side.style.setProperty("--wy", `${Math.round(be.offsetTop + be.offsetHeight / 2 - side.offsetTop)}px`);
     place(); new ResizeObserver(place).observe(be);
     new IntersectionObserver(([e]) => map.classList.toggle("still", !e.isIntersecting)).observe(map);
-    /* one request travels: each block lights up in turn, and waits while you read it */
-    const line = [".st-fe", ".st-be", ".st-int", ".st-ai", ".st-db", ".st-ops"].map((s) => $(s)); let n = -1;
-    const go = () => { if (map.classList.contains("still") || map.matches(":hover") || document.hidden) return; n = (n + 1) % line.length; line.forEach((l, i) => l.classList.toggle("lit", i === n)); };
-    if (!calm) setInterval(go, 1500);
+    /* one request travels down as you read: each line carries its light once, then rests */
+    if (!calm) {
+      const run = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("run"); run.unobserve(e.target); } }), { threshold: 1, rootMargin: "0px 0px -22% 0px" });
+      $$(".st-link").forEach((l) => run.observe(l));
+    }
   }
 
   /* ---------- How I got here: the line draws itself once you reach it ---------- */
@@ -387,11 +388,6 @@
   /* one calm entrance per block, always the same */
   const rise = (sel, y = 56) => $$(sel).forEach((el) => gsap.from(el, { y, opacity: 0, duration: 1.1, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: el, start: "top 92%", once: true } }));
   rise(".do h2, .work-h h2, .own h2, .skills h2, .trip h2, .contact h2, .zlp, .world, .op", 56);
-  $$(".st-layer").forEach((el) => {
-    gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: el, start: "top 90%", once: true } })
-      .from(el, { y: 44, opacity: 0, duration: 0.9 })
-      .from($$(".tk", el), { y: 14, opacity: 0, duration: 0.55, stagger: 0.03 }, 0.2)
-      .from($$(".lvl i", el), { scaleY: 0, transformOrigin: "bottom", duration: 0.45, stagger: 0.006 }, 0.4);
-  });
+  $$(".st-layer, .st-link").forEach((el) => gsap.from(el, { opacity: 0, duration: 0.7, ease: "power1.out", clearProps: "opacity", scrollTrigger: { trigger: el, start: "top 92%", once: true } }));
   addEventListener("load", () => ScrollTrigger.refresh());
 })();
