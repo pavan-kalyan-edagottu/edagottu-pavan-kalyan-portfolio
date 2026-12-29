@@ -1,26 +1,46 @@
-# Pavan Kalyan Edagottu — Portfolio
+# Pavan Kalyan Edagottu, Full Stack AI Engineer
 
-Personal portfolio of Pavan Kalyan Edagottu, Full Stack AI Engineer (SDE-1) at CoffeeBeans Consulting.
+I build web, mobile apps and AI agents. This is my portfolio website.
 
-Live: https://pavan-kalyan-edagottu.netlify.app
+**See it live: https://pavan-kalyan-edagottu.netlify.app**
 
-## What's on the site
-- **What I do**: one animated window that keeps looping from idea to production: plan, design, APIs, interface, integrations, the AI layer, testing, release and monitoring.
-- **Work**: projects at CoffeeBeans Consulting, described by domain (client names are kept confidential).
-- **Personal projects**: Stashlog, Nestify, Google OAuth login system, The Atelier, and earlier work.
-- **Skills, education and credentials**.
-- **Resume**: `assets/Pavan_Kalyan_Edagottu_Resume.pdf`.
+[![Home page of the portfolio](docs/screenshots/home.jpg)](https://pavan-kalyan-edagottu.netlify.app)
 
-## Stack
-Plain HTML, CSS and JavaScript (no build step). GSAP and Lenis for scroll animations, Geist and Instrument Serif from Google Fonts, Font Awesome and Devicon icons. Hosted on Netlify.
+## My work, as small demos
 
-## Run locally
+Each project has a demo you can play. Client names are kept private and the data is made up.
+
+| | |
+|---|---|
+| ![Pharma learning platform demo](docs/screenshots/pharma.jpg) | ![Onboarding platform demo](docs/screenshots/onboarding.jpg) |
+| **Pharma learning platform**<br>Four AI agents plan each person's learning | **Onboarding platform**<br>An AI assistant answers company policy questions |
+| ![Recruiting platform demo](docs/screenshots/recruiting.jpg) | ![EV charging platform demo](docs/screenshots/ev-charging.jpg) |
+| **Recruiting platform**<br>Hiring from job post to offer | **EV charging platform**<br>Mobile apps to find, book and charge |
+
+The site also has my personal projects, skills, journey and resume.
+
+## Skills
+
+![Skills section](docs/screenshots/skills.jpg)
+
+## On a phone
+
+<img src="docs/screenshots/phone-home.jpg" width="240" alt="Home page on a phone"> <img src="docs/screenshots/phone-skills.jpg" width="240" alt="Skills on a phone">
+
+## Built with
+
+HTML, CSS and JavaScript, with GSAP for the animations. Hosted on Netlify.
+
+## Run it on your computer
+
+```bash
+python3 -m http.server 8080
 ```
-python3 -m http.server 8080   # http://localhost:8080
-```
 
-## Keeping it in sync
-When the resume changes, update `index.html` and `assets/Pavan_Kalyan_Edagottu_Resume.pdf` together.
+Then open http://localhost:8080
 
 ## Contact
-epavan162@gmail.com · +91 9490131185
+
+[Email](mailto:epavan162@gmail.com) | [LinkedIn](https://www.linkedin.com/in/pavan-kalyan-edagottu) | [GitHub](https://github.com/pavan-kalyan-edagottu)
+
+Logo credits: [assets/tech/CREDITS.txt](assets/tech/CREDITS.txt)
