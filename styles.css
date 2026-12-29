@@ -1356,3 +1356,21 @@ html { -webkit-tap-highlight-color: transparent; } a, button, summary, label { t
 /* ---------- home demo: list rows slide in at full strength, so the small text is never faint ---------- */
 .g2 .sg-r > * { animation-name: sg-slide; }
 @keyframes sg-slide { from { transform: translateY(8px); } }
+
+/* recruiting, Tools: the platform in the middle, four tools on each side */
+.hub-t { position: absolute; display: flex; align-items: center; gap: 11px; width: min(182px, 31%); min-height: 54px; padding: 8px 14px; border-radius: 17px; background: #fff; color: var(--ink); font-size: 1rem; line-height: 1.15; white-space: nowrap; translate: -50% -50%; opacity: 1 !important; box-shadow: 0 10px 22px -16px rgb(40 16 110 / 0.7); transition: box-shadow 0.3s; }
+.hub-t span { flex: none; display: grid; place-items: center; width: 30px; height: 30px; color: var(--w); font-size: 1.15rem; } .hub-t .lg { width: 27px; height: 27px; object-fit: contain; } .hub-t.cur { box-shadow: 0 0 0 4px var(--sun); } .hub line.cur { stroke-width: 5; }
+@media (max-width: 600px) {
+  .hub-t { flex-direction: column; gap: 5px; width: 86px; min-height: 0; padding: 0; background: none; box-shadow: none; font-size: 0.82rem; }
+  .hub-t span { width: 42px; height: 42px; border-radius: 14px; background: #fff; transition: box-shadow 0.3s; } .hub-t .lg { width: 25px; height: 25px; } .hub-t.cur { box-shadow: none; } .hub-t.cur span { box-shadow: 0 0 0 4px var(--sun); } .hub-t b { padding: 0 2px; border-radius: 5px; background: var(--tint); }
+}
+@media (max-width: 350px) { .hub-c { width: 82px; height: 82px; font-size: 0.9rem; } }
+@media (max-width: 350px) { .hub-t { width: 82px; font-size: 0.78rem; } }
+
+/* journey, Integrations: the same layout as Tools, three on each side */
+.jy-hub { width: min(100%, 440px); }
+.jy-hub > span { display: flex; align-items: center; gap: 9px; width: 31%; min-width: 118px; min-height: 52px; margin: 0; padding: 6px 12px; border-radius: 16px; background: #fff; color: var(--ink); font-size: 0.96rem; line-height: 1.1; white-space: nowrap; left: 0 !important; translate: 0 -50%; } .jy-hub > span:nth-of-type(n+4) { left: auto !important; right: 0; }
+.jy-hub span i { flex: none; width: 27px; height: 27px; border-radius: 0; background: none; font-size: 1.2rem; } .jy-hub .lg { width: 25px; height: 25px; object-fit: contain; }
+@media (min-width: 761px) and (max-width: 900px) { .jy-hub > span { gap: 7px; min-width: 108px; padding: 6px 8px; font-size: 0.86rem; } .jy-hub > b { width: 60px; height: 60px; margin: -30px; } }
+@media (max-width: 760px) { .jy-hub { width: min(100%, 330px); } .jy-hub > span { gap: 5px; min-width: 97px; min-height: 36px; padding: 4px 7px; border-radius: 11px; font-size: 0.78rem; } .jy-hub span i { width: 20px; height: 20px; font-size: 0.9rem; } .jy-hub .lg { width: 19px; height: 19px; } }
+@media (max-width: 350px) { .jy-hub > span { gap: 4px; min-width: 82px; padding: 4px 5px; font-size: 0.75rem; letter-spacing: -0.02em; } .jy-hub span i { width: 16px; height: 16px; } .jy-hub .lg { width: 16px; height: 16px; } .jy-hub > b { width: 34px; height: 34px; margin: -17px; border-radius: 11px; font-size: 1rem; } }
